@@ -1,0 +1,21 @@
+Omega order screen: rules and status
+Tested = checked here with the 27 sample products. Nothing has been tested on a real WizShop message yet.
+
+6. Read the product
+  [done] Root, order types and modifiers found by unique_id. Host ids sent back. Unknown modifiers ignored.
+  [done] An order type is off, with a console error, when one of its modifiers was not sent.
+  [done] No order kind, no rate, no parent price or no OMEGA-PRICE blocks ordering.
+  [not done] ATTRIBUTE_IDS in constants.ts is empty. It needs the captured message (Phase 9).
+7. What the buyer sees
+  [done] Length, Chop, Join, Rail and units, with the prototype's wording and order.
+  [done] Size picker lists at most 16 sizes, works by keyboard, 4 to 120 inches.
+8. Rules
+  [done] omegaRules.ts, unchanged. All 96 recorded orders pass.
+9. Price in the cart
+  [done] The difference goes on OMEGA-PRICE with SUM. The footer shows the cart total.
+10. Add to cart
+  [done] First problem is shown and focused. One JSON string. Button off for 3 seconds.
+11. Edit
+  [done] Restored by option id, then value. A lost option clears that field only.
+12. Availability notice
+  [done, off] Off in every build. Needs the customer's base warehouse and live stock before it can be turned on.
