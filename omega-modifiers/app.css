@@ -20,7 +20,12 @@ overflow:auto;box-shadow:0 8px 20px #2b262129}.omega-combo li{padding:10px;min-h
 background:var(--sand)}.omega .omega-tick{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:400;cursor:pointer}.omega-tick input,.omega-radios
 input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}.omega .omega-radios{margin-top:16px!important}.omega .omega-radios label{display:flex;
 gap:12px;align-items:center;min-height:48px;margin:0;font-weight:400;border-bottom:1px solid var(--line);cursor:pointer}.omega-note{background:#f3ede5;padding:12px
-14px;margin:0 0 14px!important;font-size:15px}.omega-note.is-stop{background:#f9e6e2;color:#7d1a13}.omega-footer{border-top:1px solid var(--line);padding:14px 24px;
+14px;margin:0 0 14px!important;font-size:15px}.omega-note.is-stop{background:#f9e6e2;color:#7d1a13}.omega textarea{font:inherit;color:inherit}textarea.omega-input{
+padding:10px 12px;resize:vertical}.omega-outer{border-top:1px solid var(--line);padding-top:10px}.omega-outer>label:not(.omega-tick){display:block;font-weight:500;
+margin:6px 0 8px}.omega-results button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:4px 10px;text-align:left;background:#fff;border:1px
+solid var(--line);border-top:0}.omega-results button:hover{background:var(--sand)}.omega-results img,.omega-picked img{width:44px;height:40px;object-fit:contain;
+flex:none}.omega-picked{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--edge);border-radius:6px;margin:4px 0 6px}.omega-picked>
+div{flex:1}.omega-picked button{width:44px;height:44px;border:0;background:none;font-size:22px}.omega-footer{border-top:1px solid var(--line);padding:14px 24px;
 display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}.omega-sum{flex:1 1 260px}.omega-total{
 font-size:26px;line-height:1.2}.omega-working{font-size:15px;color:var(--ink2)}.omega-quantity{display:flex;align-items:center;gap:10px}.omega-quantity>div{display:flex;
 border:1px solid var(--edge);border-radius:6px}.omega-quantity button{width:46px;height:46px;border:0;background:var(--sand);font-size:20px}.omega-quantity input{

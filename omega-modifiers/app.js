@@ -1,183 +1,245 @@
-"use strict";(()=>{var Yt=Object.create;var Ne=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var Vt=Object.getOwnPropertyNames;var Xt=Object.getPrototypeOf,Zt=Object.prototype.hasOwnProperty;var Rt=(e,t,o)=>t in e?Ne(e,t,{enumerable:!0,configurable:!0,writable:!0,value:o}):e[t]=o;var eo=(e,t,o)=>()=>{if(o)throw o[0];try{return e&&(t=e(e=0)),t}catch(n){throw o=[n],n}};var Ee=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(o){throw t=0,o}};var to=(e,t,o,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of Vt(t))!Zt.call(e,r)&&r!==o&&Ne(e,r,{get:()=>t[r],enumerable:!(n=Kt(t,r))||n.enumerable});
-return e};var k=(e,t,o)=>(o=e!=null?Yt(Xt(e)):{},to(t||!e||!e.__esModule?Ne(o,"default",{value:e,enumerable:!0}):o,e));var ze=(e,t,o)=>Rt(e,typeof t!="symbol"?t+"":t,o);var i,m=eo(()=>{"use strict";i=window.React});var Ge=Ee((Ho,Be)=>{m();Be.exports=window.ReactDOM});var B=Ee((Bo,We)=>{m();We.exports=window.React});var $=Ee((Wo,Qe)=>{m();Qe.exports=window._});m();var Gt=k(Ge(),1);m();var Q=k(B(),1);m();m();var yt=k($(),1);m();var se="OMEGA-PRICE",Me="OMEGA-SHIP",I=["Chop","Join","Rail"],Je=["Length",...I],P={Length:"LEN",Chop:"CHOP",Join:"JOIN",Rail:"RAIL",Unit:""},D="Other",G="B\
-ox",Ye="Full lengths",Ke={Length:["LEN-BY","LEN-FT","LEN-BOX","LEN-INSTR-OTHER"],Chop:["CHOP-W","CHOP-H"],Join:["JOIN-W","JOIN-H"],Rail:["RAIL-L"],Unit:[]},Ve=[
-"","-EX","-VN"],Xe={"Omega Order Kind":"","Omega Status Message":"","Omega Rate Tiers":"","Omega Frame Width":"","Omega Min Feet":"","Omega Box Feet":"","Omega \
-Chop Rate":"","Omega US List Chop Rate":"","Omega Units Per Box":"","Omega Min Quantity":"","Omega Order Multiple":"","Omega Single Unit":"","Stock - Georgia (U\
-S)":"","Stock - New York (US)":"","Stock - Los Angeles (US)":"","Stock - Illinois (US)":"","Stock - San Francisco (US)":""},je=new URLSearchParams(location.search).
-get("w"),q=je?Number(je):null,Ze=q!==null,Re=3e3,fe="Could not load. Please close and try again.",et="Close this window to pick another product",tt="Set the tot\
-al feet here; quantity will be 1";m();var _e=k(B(),1),$e=(0,_e.createContext)(null),y=()=>{let e=(0,_e.useContext)($e);if(!e)throw new Error("useOmega needs OmegaContext");return e};m();var he=k($(),1);m();var Ce="For this Order Qty, Please Contact your Omega Rep.",U="Price not available. Please contact Omega.",Te=["","1/16","1/8","3/16","1/4","5/16","3/8","7/\
-16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16"],W=["Georgia","New York","Los Angeles","Illinois","San Francisco"],O=e=>({ok:!1,reason:e,is_waiting:!1}),
-Le={ok:!1,reason:"",is_waiting:!0},ae=e=>Number.isInteger(e)&&e>0,rt=e=>e>0&&e<99999,ot=e=>Math.ceil(e/96),it=(e,t,o)=>Math.floor((e*t*o+1)/2),le=e=>{let t=/^(?:(\d+)(?:\s+|$))?(?:(\d+\/\d+))?$/.
-exec((e??"").trim());if(!t||!t[1]&&!t[2])return null;let o=t[2]?Te.indexOf(t[2]):0;return o<0?null:Number(t[1]??0)*16+o},oo=e=>{let t=[];for(let o of e.split("|")){
-let n=/^\s*(\d+)\s*:\s*(\d+(?:\.\d{1,2})?)\s*$/.exec(o);if(!n)return[];t.push({from:Number(n[1]),rate_cents:Math.round(Number(n[2])*100)})}return t.sort((o,n)=>o.
-from-n.from)},st=e=>{let t=s=>String(e(s)??"").trim(),o=s=>Number(t(s))||0,n=s=>Math.round(o(s)*100),r=t("Omega Order Kind");return r!=="moulding"&&r!=="unit"?null:
-{kind:r,status_message:t("Omega Status Message"),tiers:oo(t("Omega Rate Tiers")),width_16:le(t("Omega Frame Width"))??0,min_feet:o("Omega Min Feet"),box_feet:o(
-"Omega Box Feet"),chop_rate_cents:n("Omega Chop Rate"),us_list_chop_rate_cents:n("Omega US List Chop Rate"),units_per_box:o("Omega Units Per Box"),min_quantity:o(
-"Omega Min Quantity")||1,order_multiple:o("Omega Order Multiple")||1,unit_name:t("Omega Single Unit"),stock:[o("Stock - Georgia (US)"),o("Stock - New York (US)"),
-o("Stock - Los Angeles (US)"),o("Stock - Illinois (US)"),o("Stock - San Francisco (US)")]}},at=(e,t)=>{let o=null;for(let n of e.tiers)t>=n.from&&(o=n);return o&&
-rt(o.rate_cents)?o:null},nt=e=>e<64?'4" min':e>1920?'120" max':"",io=(e,t)=>{let o=!!t.boxes;if(!o&&!t.feet)return Le;let n=Number(o?t.boxes:t.feet);if(!ae(n))return O(
-"Enter a whole number");if(o?n>200:n>5e3)return O(Ce);if(!o&&n<e.min_feet)return O(`${e.min_feet}' min`);if(o&&!ae(e.box_feet))return O("Not sold by the box");let r=o?
-n*e.box_feet:n,s=at(e,r);if(!s)return O(U);let a=s.rate_cents*r;return{ok:!0,billed_feet:r,units:0,rate_cents:s.rate_cents,tier_from:s.from,join_fee_cents:0,cart_quantity:1,
-unit_price_cents:a,cart_total_cents:a,omega_total_cents:a,stock_needed:r,is_oversize:!1}},no=(e,t)=>{let o=t.mode==="Rail",n=le(o?t.rail_length:t.width),r=o?n:le(
-t.height);if(n==null||r==null)return Le;let s=nt(n)||nt(r);if(s)return O(s);let a=Number(t.quantity);if(!ae(a))return O("Enter a whole quantity");if(a>200)return O(
-Ce);let l=e.chop_rate_cents;if(!rt(l))return O(U);let f=o?ot(n+2*e.width_16):Math.max(8,ot(2*(n+r)+8*e.width_16)),h=t.mode==="Join"?(e.us_list_chop_rate_cents||
-l)*f<5500*2?1e3:1500:0,c=it(l,f,1)+h,d=Math.ceil(f*130/100);return{ok:!0,billed_feet:f/2,units:0,rate_cents:l,tier_from:null,join_fee_cents:h,cart_quantity:a,unit_price_cents:c,
-cart_total_cents:c*a,omega_total_cents:it(l,f,a)+h*a,stock_needed:Math.max(9,d*a/2),is_oversize:!o&&n+r>2080}},ro=(e,t)=>{if(!t.quantity)return Le;let o=Number(
-t.quantity);if(!ae(o))return O("Enter a whole quantity");if(t.sold_by_box&&!ae(e.units_per_box))return O("Not sold by the box");let n=t.sold_by_box?e.units_per_box:
-1,r=o*n;if(t.sold_by_box?o>200:o>5e3)return O(Ce);if(!t.sold_by_box&&o<e.min_quantity)return O(`Minimum ${e.min_quantity}`);if(!t.sold_by_box&&o%e.order_multiple)
-return O(`Sold in multiples of ${e.order_multiple}`);let s=at(e,r);if(!s){let l=e.tiers[0]?.from??0;return O(!t.sold_by_box&&l>r?`Priced from ${l} (one box)`:U)}
-let a=s.rate_cents*n;return{ok:!0,billed_feet:0,units:r,rate_cents:s.rate_cents,tier_from:s.from,join_fee_cents:0,cart_quantity:o,unit_price_cents:a,cart_total_cents:a*
-o,omega_total_cents:a*o,stock_needed:r,is_oversize:!1}},lt=(e,t,o)=>e.status_message?O(e.status_message):o.includes(t.mode)?t.mode==="Unit"?ro(e,t):t.mode==="Le\
-ngth"?io(e,t):no(e,t):O("Not sold this way"),mt=(e,t)=>!e.ok||typeof t!="number"||!Number.isFinite(t)?null:(e.unit_price_cents-Math.round(t*100))/100,dt=(e,t,o,n,r)=>{
-if(!o.ok)return null;let s=e.stock.map(_=>Math.max(0,_)),a=s[n],l=o.stock_needed;if(a>=l)return null;let f=l-a,h=t.mode==="Chop"||t.mode==="Join"||t.mode==="Rai\
-l",c=W[n],d=_=>`${Number(_.toFixed(1)).toLocaleString("en-US")} ${r(_)}`,p=[1,2].filter(_=>_!==n),g=[{key:"back_order",label:`Back-order all ${d(l)} for ${c}`}];
-if(a>0&&!h){g.push({key:"split_back_order",label:`Ship ${d(a)} from ${c} now and back-order ${d(f)}`});for(let _ of p)s[_]>=f&&g.push({key:`split_${_}`,label:`S\
-hip ${d(a)} from ${c} and ${d(f)} from ${W[_]}`})}for(let _ of p)s[_]>=l&&g.push({key:`all_${_}`,label:`Ship everything from ${W[_]}`});return n!==1&&s[1]>=(h?l:
-f)&&g.push({key:"transfer",label:`Transfer from New York to ${c}, up to 2 to 3 weeks`}),g};var so=()=>{let{notice:e,form:t,ship_key:o,choose_ship:n}=y();return!e||q===null?null:i.createElement("div",null,i.createElement("h2",null,"Availability notice"),
-i.createElement("p",null,W[q]," has ",i.createElement("b",null,e.home),". This order needs ",i.createElement("b",null,e.needed),(0,he.includes)(I,t.mode)?", inc\
-luding cutting waste":"",". For an arrival date, contact Omega."),e.elsewhere.length>0&&i.createElement("p",{className:"omega-dim"},"Elsewhere: ",e.elsewhere.join(
-", ")),i.createElement("fieldset",{className:"omega-field omega-radios"},i.createElement("legend",null,"How should we ship it?"),(0,he.map)(e.choices,(r,s)=>i.createElement(
-"label",{key:r.key},i.createElement("input",{type:"radio",name:"omega-ship","data-field":s?void 0:"ship",checked:o===r.key,onChange:()=>n(r.key)}),r.label))),i.
-createElement("p",{className:"omega-hint"},"Shipping from another warehouse can cost extra, and stock from two warehouses can come from different runs."))},ut=so;m();m();var ct=k($(),1);var ao=()=>{let{instructions:e,form:t,change:o,has_error:n}=y();return e?e.unique_id.endsWith("-INSTR-EX")?i.createElement("div",{className:"omega-field"},i.createElement(
-"div",{className:"omega-label"},"Cutting instructions"),i.createElement("p",{className:"omega-fixed"},"Cut exact, no allowance")):i.createElement("div",{className:"\
-omega-field"},i.createElement("label",{htmlFor:"omega-instructions"},"Cutting instructions"),i.createElement("select",{id:"omega-instructions",className:"omega-\
-input","data-field":"instructions",value:t.instructions,"aria-invalid":n("instructions"),onChange:r=>o({instructions:r.target.value,note:""})},!t.instructions&&
-i.createElement("option",{value:""},"Choose"),(0,ct.map)(e.options,r=>i.createElement("option",{key:r.id,value:r.name},r.display_name||r.name)))):null},R=ao;m();var S=k($(),1),C=k(B(),1);var lo='4" to 120"',mo=e=>{let t=le(e);return t===null?"":t<64?'4" min':t>1920?'120" max':""},uo=({field:e,label:t,modifier_end:o})=>{let{form:n,change:r,size_modifier:s,
-has_error:a}=y(),l=n[e],[f,h]=(0,C.useState)(l),[c,d]=(0,C.useState)(!1),[p,g]=(0,C.useState)(!1),[_,N]=(0,C.useState)(0),J=(0,C.useRef)(null),ie=s(o),Y=(0,C.useMemo)(
-()=>(0,S.keyBy)(ie?.options,"name"),[ie]),T=f.trim().replace(/\s+/g," "),E=/^\d+/.exec(T)?.[0]??"",K=c&&E?(0,S.filter)((0,S.map)(Te,x=>(0,S.compact)([E,x]).join(
-" ")),x=>(0,S.has)(Y,[x])&&(0,S.startsWith)(x,T)):[],v=K.length>0,z=l?"":mo(T),ne=z&&(p||T.length>1)?z:p&&T&&!l?"Choose a size from the list":"",V=!!ne||a(e)&&!l;
-(0,C.useEffect)(()=>{v&&J.current?.children[_]?.scrollIntoView({block:"nearest"})},[_,v]);let X=x=>{h(x),d(!1),r({[e]:x})},ce=x=>{h(x.replace(/[^\d /]/g,"")),d(
-!0),g(!1),N(0),r({[e]:""})},re=()=>{d(!1),g(!0),!l&&(0,S.has)(Y,[T])&&X(T)},Z=x=>{x.key==="Enter"?(x.preventDefault(),v&&X(K[_])):x.key==="Escape"&&v?(x.preventDefault(),
-d(!1)):(x.key==="ArrowDown"||x.key==="ArrowUp")&&(x.preventDefault(),v?N((0,S.clamp)(_+(x.key==="ArrowDown"?1:-1),0,K.length-1)):d(!0))},L=`omega-${e}`;return i.
-createElement("div",{className:"omega-field"},i.createElement("label",{htmlFor:L},t),i.createElement("div",{className:"omega-combo"},i.createElement("input",{id:L,
-className:"omega-input","data-field":e,role:"combobox","aria-autocomplete":"list","aria-expanded":v,"aria-controls":`${L}-list`,"aria-activedescendant":v?`${L}-${_}`:
-void 0,"aria-describedby":`${L}-hint`,"aria-invalid":V,autoComplete:"off",inputMode:"text",placeholder:"Inches",value:f,onChange:x=>ce(x.target.value),onBlur:re,
-onKeyDown:Z}),i.createElement("ul",{id:`${L}-list`,role:"listbox","aria-label":`${t} sizes`,ref:J,hidden:!v},(0,S.map)(K,(x,pe)=>i.createElement("li",{key:x,id:`${L}\
--${pe}`,role:"option","aria-selected":pe===_,onMouseDown:ge=>ge.preventDefault(),onClick:()=>X(x)},x,'"')))),i.createElement("p",{className:`omega-hint ${V?"is-\
-error":""}`,id:`${L}-hint`,"aria-live":"polite"},ne||lo))},me=uo;var co=()=>{let{form:e,result:t,thumbnail:o,change:n}=y(),r=P[e.mode];return i.createElement(i.Fragment,null,i.createElement("div",{className:"omega-pair"},i.createElement(
-me,{field:"width",label:"Width",modifier_end:`${r}-W`}),i.createElement(me,{field:"height",label:"Height",modifier_end:`${r}-H`})),i.createElement(R,null),o&&i.
-createElement("div",{className:"omega-field"},i.createElement("label",{className:"omega-tick"},i.createElement("input",{type:"checkbox",checked:e.has_thumbnail,
-"aria-describedby":"omega-thumb-hint",onChange:s=>n({has_thumbnail:s.target.checked})}),"Thumbnail (extra charge)"),i.createElement("p",{className:"omega-hint",
-id:"omega-thumb-hint"},"Omega confirms the charge. It is not in the price shown.")),t.ok&&t.is_oversize&&i.createElement("p",{className:"omega-note",role:"statu\
-s"},"This frame is over 130 united inches. An oversize shipping fee applies."))},pt=co;m();var gt=e=>e.replace(/[^\d.]/g,"").slice(0,6),po=()=>{let{catalog:e,form:t,change:o,has_error:n}=y(),{min_feet:r=0,box_feet:s=0}=e.part??{};return i.createElement(
-i.Fragment,null,i.createElement("div",{className:"omega-pair"},i.createElement("div",{className:"omega-field"},i.createElement("label",{htmlFor:"omega-feet"},"F\
-eet"),i.createElement("input",{id:"omega-feet",className:"omega-input","data-field":"feet",inputMode:"numeric",autoComplete:"off","aria-describedby":"omega-feet\
--hint",value:t.feet,disabled:!!t.boxes,"aria-invalid":n("feet"),onChange:a=>o({feet:gt(a.target.value)})}),i.createElement("p",{className:"omega-hint",id:"omega\
--feet-hint"},"Total feet, minimum ",r)),i.createElement("div",{className:"omega-field"},i.createElement("label",{htmlFor:"omega-boxes"},"Boxes"),i.createElement(
-"input",{id:"omega-boxes",className:"omega-input","data-field":"boxes",inputMode:"numeric",autoComplete:"off","aria-describedby":"omega-boxes-hint",value:t.boxes,
-disabled:!!t.feet||!s,"aria-invalid":n("boxes"),onChange:a=>o({boxes:gt(a.target.value)})}),i.createElement("p",{className:"omega-hint",id:"omega-boxes-hint"},s?
-`About ${s} ft in a box`:"Not sold by the box"))),i.createElement(R,null),t.instructions===D&&i.createElement("div",{className:"omega-field"},i.createElement("l\
-abel",{htmlFor:"omega-note"},"Your instructions"),i.createElement("input",{id:"omega-note",className:"omega-input","data-field":"note",maxLength:100,value:t.note,
-"aria-invalid":n("note"),onChange:a=>o({note:a.target.value})})),t.instructions===Ye&&i.createElement("p",{className:"omega-note"},"Uncut lengths do not ship by\
- FedEx or UPS."))},ft=po;m();var be=k($(),1);var go=()=>{let{catalog:e,form:t,choose_mode:o,has_error:n}=y();return i.createElement("div",{className:"omega-field",role:"group","aria-labelledby":"omega-mode",
-"data-field":"mode",tabIndex:-1},i.createElement("div",{className:`omega-label ${n("mode")?"is-error":""}`,id:"omega-mode"},"How would you like to order?"),i.createElement(
-"div",{className:"omega-chips"},(0,be.map)(e.modes,r=>i.createElement("button",{key:r,type:"button","aria-pressed":t.mode===r,disabled:(0,be.includes)(e.disabled_modes,
-r),onClick:()=>o(r)},r))))},_t=go;m();var fo=()=>i.createElement(i.Fragment,null,i.createElement(me,{field:"rail_length",label:"Rail length",modifier_end:"RAIL-L"}),i.createElement(R,null)),ht=fo;m();var bt=k($(),1);var _o=()=>{let{catalog:e,form:t,unit_word:o,unit_label:n,choose_unit:r}=y();return e.root?i.createElement("div",{className:"omega-field",role:"group","aria-lab\
-elledby":"omega-unit"},i.createElement("div",{className:"omega-label",id:"omega-unit"},"Order by"),i.createElement("div",{className:"omega-chips"},(0,bt.map)(e.
-units,s=>i.createElement("button",{key:s,type:"button","aria-pressed":t.unit===s,onClick:()=>r(s)},n(s))))):i.createElement("p",{className:"omega-field"},"Sold \
-by the ",o,". There is no option to choose for this part.")},xt=_o;var ho=()=>{let{catalog:e,form:t,notice:o,is_closing:n,restore_notices:r,length_edit_notice:s}=y();return e.block_message?i.createElement("p",{className:"omega-\
-note is-stop",role:"alert"},e.block_message):o?i.createElement(ut,null):i.createElement("div",null,n&&i.createElement("p",{className:"omega-note",role:"status"},
-et),(0,yt.map)(r,a=>i.createElement("p",{key:a,className:"omega-note is-stop",role:"status"},a)),s&&i.createElement("p",{className:"omega-note",role:"status"},s),
-t.mode==="Unit"?i.createElement(xt,null):i.createElement(_t,null),t.mode==="Length"&&i.createElement(ft,null),(t.mode==="Chop"||t.mode==="Join")&&i.createElement(
-pt,{key:t.mode}),t.mode==="Rail"&&i.createElement(ht,null))},xe=ho;m();m();var u=k($(),1);var F=e=>`$${(e/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`,ye=(e,t)=>e==="ft"||t===1?e:e==="each"?"units":e==="box"?"boxes":
-`${e}s`,qe=e=>(0,u.isArray)(e)?e:[],vt=e=>(0,u.isPlainObject)(e)?e:{},kt=e=>({products:{name:String(e.products.name??""),sku_id:String(e.products.sku_id??""),media:qe(
-e.products.media),custom_attributes:vt(e.products.custom_attributes),pricing:vt(e.products.pricing)},modifiers:(0,u.filter)(qe(e.modifiers),t=>!!t?.id&&!!t.unique_id),
-applied_modifiers:(0,u.compact)(qe(e.applied_modifiers)),cart_item_id:e.cart_item_id?String(e.cart_item_id):void 0,quantity:Math.max(1,Math.floor(Number(e.quantity))||
-1),is_web:!!e.is_web}),bo=e=>t=>{let o=e[Xe[t]]??e[t]??(0,u.find)(e,n=>(0,u.get)(n,"name")===t);return(0,u.isPlainObject)(o)?(0,u.get)(o,"value"):o},te=(e,t)=>t&&
-t!=="Unit"&&e.root?(0,u.first)((0,u.compact)((0,u.map)(Ve,o=>e.by_id(`${e.root.unique_id}-${P[t]}-INSTR${o}`)))):void 0,wt=({products:e,modifiers:t})=>{let o=c=>(0,u.find)(
-t,{unique_id:c}),n=(0,u.find)(t,c=>!c.parent_modifier_id&&!(0,u.includes)([se,Me],c.unique_id)),r=st(bo(e.custom_attributes)),s=(0,u.map)(n?.options,"name"),a=r?.
-kind==="moulding",l=a?(0,u.filter)(Je,c=>(0,u.includes)(s,c)):["Unit"],f=(0,u.filter)(l,c=>{if(!a)return!1;let d=(0,u.filter)((0,u.map)(Ke[c],p=>`${n.unique_id}\
--${p}`),p=>!o(p));return te({root:n,by_id:o},c)||d.push(`${n.unique_id}-${P[c]}-INSTR`),d.length&&console.error(`Omega ${e.sku_id}: ${c} is off, modifiers not s\
-ent: ${d.join(", ")}`),d.length>0}),h=r?.status_message??"";return h||((!(r&&(r.tiers.length>0||r.chop_rate_cents>0))||!o(se)||!Number.isFinite(e.pricing.price)||
-!l.length)&&(h=U),h&&console.error(`Omega ${e.sku_id}: blocked. Needs Omega attributes, a rate, ${se}, an order type and pricing.price.`)),{part:r,root:n,by_id:o,
-modes:l,disabled_modes:f,units:a?[]:s,block_message:h}},xo=e=>((0,u.find)(e?.options,"is_default")??(0,u.first)(e?.options))?.name??"",ee=(e,t,o=e.units[0]??"")=>({
-mode:t,unit:o,feet:"",boxes:"",width:"",height:"",rail_length:"",note:"",has_thumbnail:!1,instructions:xo(te(e,t)),quantity:String(t==="Unit"&&!(o===G&&e.root)?
-e.part?.min_quantity??1:1)}),Pe=e=>ee(e,e.modes.length===1&&!e.disabled_modes.length?e.modes[0]:""),Ue=(e,t)=>t.mode==="Unit"&&!!e.root&&t.unit===G,Ot=(e,t)=>{let{
-part:o,modes:n,disabled_modes:r,block_message:s}=e;return!o||s?{ok:!1,reason:s||U,is_waiting:!1}:t.mode?(t.mode==="Length"?!o.min_feet:(0,u.includes)(I,t.mode)&&
-!o.width_16)||(0,u.includes)(r,t.mode)?{ok:!1,reason:U,is_waiting:!1}:lt(o,Fe(e,t),n):{ok:!1,reason:"",is_waiting:!0}},Fe=(e,t)=>({mode:t.mode,feet:t.feet,boxes:t.
-boxes,width:t.width,height:t.height,rail_length:t.rail_length,sold_by_box:Ue(e,t),quantity:t.quantity}),St=(e,t)=>{let{mode:o}=e;return o?o==="Length"&&!e.feet&&
-!e.boxes?{field:"feet",message:"Enter feet or boxes"}:(o==="Chop"||o==="Join")&&!e.width?{field:"width",message:"Choose a width"}:(o==="Chop"||o==="Join")&&!e.height?
-{field:"height",message:"Choose a height"}:o==="Rail"&&!e.rail_length?{field:"rail_length",message:"Choose a length"}:o!=="Unit"&&!e.instructions?{field:"instru\
-ctions",message:"Choose the cutting instructions"}:e.instructions===D&&!e.note.trim()?{field:"note",message:"Type your instructions"}:t.ok?null:{field:o==="Leng\
-th"?e.boxes?"boxes":"feet":"quantity",message:t.reason||"Enter a quantity"}:{field:"mode",message:"Choose how you would like to order"}},yo=(e,t,o)=>{if(!t.ok)return"";
-let n=F(t.rate_cents);return e.mode==="Unit"?`${t.units/t.cart_quantity} x ${n}`:`${e.mode==="Length"&&e.boxes?`${Number(e.boxes)} x ${o.box_feet} ft = `:""}${t.
-billed_feet} ft x ${n}${t.join_fee_cents?` + ${F(t.join_fee_cents)} join fee`:""}`},Ae=(e,t,o,n)=>({modifier_id:e.id,name:e.name,quantity:1,price:n??0,suffix:o?.
-suffix??"",custom_attributes:{},meta:{value:"",unique_id:e.unique_id,type:e.type??"",display_type:e.display_type??"",pricing_logic:n===void 0?e.pricing_logic??{
-type:"NA",percentage:null}:{type:"SUM",percentage:null},parent_modifier_id:e.parent_modifier_id??null,parent_modifier_values:e.parent_modifier_values??[]},modifier_values:[
-{id:o?.id??"",value:t,quantity:1,price:n??0,suffix:o?.suffix??""}]}),vo=e=>{let{mode:t}=e;if(t==="Length"){let o=e.boxes?["LEN-BOX",String(Number(e.boxes))]:["L\
-EN-FT",String(Number(e.feet))];return[["LEN-BY",e.boxes?G:"Feet"],o]}return t==="Rail"?[["RAIL-L",e.rail_length]]:t==="Chop"||t==="Join"?[[`${P[t]}-W`,e.width],
-[`${P[t]}-H`,e.height]]:[]},Nt=(e,t,o,n,r="")=>{let{root:s,by_id:a,part:l}=e,f=mt(o,n),h=a(se);if(f===null||!h||!l)return null;let c=[],d=!0,p=(g,_)=>{let N=(0,u.find)(
-g?.options,{name:_});!g||g.options?.length&&!N?d=!1:c.push(Ae(g,_,N))};if(s){p(s,t.mode==="Unit"?t.unit:t.mode);for(let[g,_]of vo(t))p(a(`${s.unique_id}-${g}`),
-_);if(t.mode!=="Unit"&&p(te(e,t.mode),t.instructions),t.instructions===D&&p(a(`${s.unique_id}-LEN-INSTR-OTHER`),t.note.trim()),t.has_thumbnail){let g=a(`${s.unique_id}\
--CHOP-THUMB`);p(g,(0,u.first)(g?.options)?.name??"")}}if(r){let g=a(Me);g?c.push(Ae(g,r,void 0,0)):d=!1}return c.push(Ae(h,yo(t,o,l),void 0,f)),d?c:null},Et=(e,t,o)=>{
-let{root:n,by_id:r}=e,s=[],a=g=>{let _=g&&(0,u.find)(t,N=>(N.modifier_id??N.id)===g.id);return _&&(0,u.first)(_.modifier_values??_.values)},l=g=>String(a(g)?.value??
-""),f=g=>{let _=a(g);if(!g||!_)return"";let N=(0,u.find)(g.options,J=>!!_.id&&J.id===_.id)??(0,u.find)(g.options,{name:String(_.value)});return N||s.push(`${g.name}\
-: the saved choice "${_.value}" is no longer available. Please choose again.`),N?.name??""},h=f(n);if(e.part?.kind!=="moulding")return{form:{...ee(e,"Unit",h||void 0),
-quantity:String(o)},notices:s};let c=(0,u.some)(e.modes,g=>g===h)?h:"",d=ee(e,c);if(!c)return{form:d,notices:s};let p=g=>r(`${n.unique_id}-${g}`);return d.instructions=
-f(te(e,c)),c==="Length"?(d.boxes=f(p("LEN-BY"))===G?l(p("LEN-BOX")):"",d.feet=d.boxes?"":l(p("LEN-FT")),d.note=l(p("LEN-INSTR-OTHER")),{form:d,notices:s}):(d.quantity=
-String(o),c==="Rail"?d.rail_length=f(p("RAIL-L")):(d.width=f(p(`${P[c]}-W`)),d.height=f(p(`${P[c]}-H`))),d.has_thumbnail=c==="Chop"&&!!a(p("CHOP-THUMB")),{form:d,
-notices:s})},Mt=(e,t,o,n)=>{let r=(Number(e)||0)/o,s=t>0?Math.floor(r)+1:Math.ceil(r)-1;return String(Math.max(n,s*o))},$t=({part:e,modes:t},o)=>{if(!e)return[];
-let n=l=>l.toLocaleString("en-US"),r=Math.ceil(e.box_feet*.9),s=(0,u.map)(e.tiers,(l,f)=>{let h=Math.max(l.from,f?0:e.kind==="moulding"?e.min_feet:e.min_quantity),
-c=e.tiers[f+1];if(c&&c.from<=h)return null;let d=`From ${n(h)}`;if(e.kind==="moulding"){let p=f&&e.box_feet&&l.from>=r-1?l.from/.9/e.box_feet:0;d=p?`From ${n(h)}\
- ft, ${p<1.2?"box":`${Math.round(l.from/e.box_feet+.1)} box`} rate`:`By the foot, from ${n(h)} ft`}else if(e.units_per_box>1&&l.from>=e.units_per_box&&l.from%e.
-units_per_box===0){let p=l.from/e.units_per_box;d+=` (${p} ${ye("box",p)})`}return{label:d,rate_cents:l.rate_cents,is_active:o.ok&&o.tier_from===l.from}}),a=(0,u.filter)(
-t,l=>(0,u.includes)(I,l));return a.length&&e.chop_rate_cents>0&&s.push({label:a.length>1?`${(0,u.map)(a,(l,f)=>f?l.toLowerCase():l).join(", ")}`:String((0,u.last)(
-a)),rate_cents:e.chop_rate_cents,is_active:o.ok&&o.tier_from===null}),(0,u.compact)(s)};m();var ko=()=>{let{form:e,minimum:t,change:o,step_by:n,has_error:r}=y(),s=e.mode==="Unit"?"Quantity":e.mode==="Rail"?"Pieces":"Frames";return i.createElement("div",
-{className:"omega-quantity"},i.createElement("label",{htmlFor:"omega-quantity"},s),i.createElement("div",null,i.createElement("button",{type:"button","aria-labe\
-l":"Fewer",disabled:Number(e.quantity)<=t,onClick:()=>n(-1)},"−"),i.createElement("input",{id:"omega-quantity","data-field":"quantity",inputMode:"numeric",autoComplete:"\
-off",value:e.quantity,"aria-invalid":r("quantity"),onChange:a=>o({quantity:a.target.value.replace(/[^\d.]/g,"").slice(0,6)})}),i.createElement("button",{type:"b\
-utton","aria-label":"More",onClick:()=>n(1)},"+")))},Ct=ko;var wo=()=>{let{form:e,result:t,catalog:o,is_box:n}=y(),{part:r}=o;if(!r)return"";if(!t.ok)return e.mode?t.is_waiting?e.mode==="Length"?"Enter feet or boxes":e.
-mode==="Unit"?"Enter a quantity":`${F(r.chop_rate_cents)} per ft. Choose ${e.mode==="Rail"?"a length":"both sizes"} for the total`:"":"Choose how you would like\
- to order";let s=F(t.rate_cents);if(e.mode==="Unit")return`${n?`${t.cart_quantity} × ${r.units_per_box} = `:""}${t.units} × ${s}`;let a=t.billed_feet.toLocaleString(
-"en-US");if(e.mode==="Length")return`${e.boxes?`${Number(e.boxes)} × ${r.box_feet} ft = `:""}${a} ft × ${s}`;let l=t.join_fee_cents?`. Total includes a ${F(t.
-join_fee_cents)} per frame join fee`:"";return`${a} ft × ${s}${t.cart_quantity>1?` × ${t.cart_quantity}`:""}${l}`},Oo=()=>{let{form:e,result:t,problem:o,notice:n,
-ship_key:r,is_sent:s,is_edit:a,catalog:l,add_to_cart:f,continue_notice:h,close_notice:c}=y(),d=wo();if(l.block_message)return i.createElement("footer",{className:"\
-omega-footer"},i.createElement("div",{className:"omega-total"},"No price"),i.createElement("button",{type:"button",className:"omega-button is-solid",disabled:!0},
-"Add to cart"));let p=o?.message||(!t.ok&&!t.is_waiting?t.reason:"");return i.createElement("footer",{className:"omega-footer"},i.createElement("div",{className:"\
-omega-sum","aria-live":"polite"},i.createElement("div",{className:"omega-total"},t.ok?F(t.cart_total_cents):t.is_waiting?"Total":"No price"),p?i.createElement("\
-div",{className:"omega-working is-error",role:"alert"},p):i.createElement("div",{className:"omega-working"},d)),!n&&e.mode&&e.mode!=="Length"&&i.createElement(Ct,
-null),n&&i.createElement("button",{type:"button",className:"omega-button",onClick:c},"Back"),n?i.createElement("button",{type:"button",className:"omega-button i\
-s-solid",disabled:!r||s,onClick:h},"Continue"):i.createElement("button",{type:"button",className:"omega-button is-solid",disabled:s,onClick:f},a?"Update cart":"\
-Add to cart"))},ve=Oo;m();var H=k($(),1),qt=k(B(),1);m();var Tt=k($(),1);var So=()=>{let{rates:e,unit_word:t}=y();return e.length?i.createElement("table",null,i.createElement("thead",null,i.createElement("tr",null,i.createElement("th",
-{colSpan:2},"Rate per ",t))),i.createElement("tbody",null,(0,Tt.map)(e,o=>i.createElement("tr",{key:o.label,className:o.is_active?"is-active":"","aria-current":o.
-is_active||void 0},i.createElement("td",null,o.label),i.createElement("td",{className:"omega-right"},F(o.rate_cents)))))):null},Lt=So;var No=()=>{let{products:e,form:t,catalog:o,is_mobile_view:n,unit_label:r}=y(),[s,a]=(0,qt.useState)(!1),l=(0,H.first)(e.media),f=(0,H.isString)(l)?l:l?.url,h=p=>p&&
-`${p}"`,c=t.mode==="Unit"?[["Order by",o.root?r(t.unit):""],["Quantity",t.quantity]]:[["Order as",t.mode],["Feet",t.feet],["Boxes",t.boxes],["Width",h(t.width)],
-["Height",h(t.height)],["Length",h(t.rail_length)],["Instructions",t.instructions===D?t.note||D:t.instructions],["Thumbnail",t.has_thumbnail?"Yes":""],["Quantit\
-y",t.mode&&t.mode!=="Length"?t.quantity:""]],d=(0,H.filter)(c,p=>!!p[1]);return i.createElement("div",{className:"omega-side"},i.createElement("div",{className:"\
-omega-photo"},f&&!s?i.createElement("img",{src:f,alt:"",onError:()=>a(!0)}):i.createElement("span",null,"No photo supplied")),i.createElement("div",null,i.createElement(
-"p",{className:"omega-name"},e.name),i.createElement("p",{className:"omega-hint"},"Part ",e.sku_id),i.createElement(Lt,null)),!n&&i.createElement("div",null,i.createElement(
-"h3",null,"Customizations applied"),i.createElement("table",null,i.createElement("tbody",null,(0,H.map)(d,([p,g])=>i.createElement("tr",{key:p},i.createElement(
-"td",{className:"omega-dim"},p),i.createElement("td",null,g))),!d.length&&i.createElement("tr",null,i.createElement("td",{className:"omega-dim"},"Nothing chosen\
- yet"))))))},ke=No;var Eo=()=>i.createElement(i.Fragment,null,i.createElement("div",{className:"omega-body"},i.createElement(ke,null),i.createElement(xe,null)),i.createElement(ve,
-null)),At=Eo;m();var Mo=()=>i.createElement(i.Fragment,null,i.createElement("div",{className:"omega-body"},i.createElement(ke,null),i.createElement(xe,null)),i.createElement(ve,
-null)),Pt=Mo;m();var de=k($(),1),w=k(B(),1);m();var we=class{static post_message_to_parent(t,o){let n=JSON.stringify({type:t,payload:o}),r=window.ReactNativeWebView;r?r.postMessage(n):window.parent.postMessage(
-n,"*")}};var Ut="another_product",Ft=e=>requestAnimationFrame(()=>{let t=document.querySelector(`[data-field="${e}"]`);t?.focus({preventScroll:!0}),t?.scrollIntoView({block:"\
-center"})}),It=(e,t)=>{let o=(0,w.useMemo)(()=>kt(e),[e]),n=(0,w.useMemo)(()=>wt(o),[o]),r=!!o.cart_item_id,[s]=(0,w.useState)(()=>r?Et(n,o.applied_modifiers,o.
-quantity):{form:Pe(n),notices:[]}),[a,l]=(0,w.useState)(s.form),[f,h]=(0,w.useState)(null),[c,d]=(0,w.useState)(null),[p,g]=(0,w.useState)(""),[_,N]=(0,w.useState)(
-!1),[J,ie]=(0,w.useState)(!1),Y=(0,w.useRef)(!1),T=(0,w.useRef)(void 0);(0,w.useEffect)(()=>()=>clearTimeout(T.current),[]);let E=(0,w.useMemo)(()=>Ot(n,a),[n,a]),
-K=(0,w.useMemo)(()=>$t(n,E),[n,E]),{part:v,root:z,by_id:ne}=n,V=Ue(n,a),X=a.mode==="Unit"&&!V?v?.order_multiple??1:1,ce=a.mode==="Unit"&&!V?Math.max(v?.min_quantity??
-1,X):1,re=v?.kind==="unit"?(v.unit_name||"unit").toLowerCase():"ft",Z=b=>{h(null),ie(!1),l(A=>({...A,...b}))},L=b=>b!==a.mode&&Z(ee(n,b)),x=b=>b!==a.unit&&Z(ee(
-n,"Unit",b)),pe=b=>{h(b),Ft(b.field)},ge=(b="")=>{if(Y.current||!E.ok)return;let A=Nt(n,a,E,o.products.pricing.price,b);if(!A){console.error(`Omega ${o.products.
-sku_id}: not sent, a modifier or option is missing`),d(null),h({field:"mode",message:U});return}Y.current=!0,N(!0),T.current=setTimeout(()=>{Y.current=!1,N(!1)},
-Re),we.post_message_to_parent("ADD_TO_CART",{cart_item_id:o.cart_item_id,selected_modifiers:A,quantity:E.cart_quantity,configured_price:E.unit_price_cents/100,sku_id:o.
-products.sku_id})},Wt=()=>{let b=St(a,E);if(b)return pe(b);if(!v||!E.ok)return;let A=Ze&&q!==null?dt(v,Fe(n,a),E,q,M=>ye(re,M)):null;if(!A||q===null)return ge();
-let Oe=M=>`${Number(M.toFixed(1)).toLocaleString("en-US")} ${ye(re,M)}`,Se=E.stock_needed,jt=I.includes(a.mode)?Se:v.kind==="moulding"?8:1,Jt=(0,de.filter)((0,de.map)(
-W,(M,He)=>({name:M,i:He,stock:v.stock[He]})),M=>M.i!==q&&M.stock>=jt);g(""),d({home:Oe(Math.max(0,v.stock[q])),needed:`${Oe(Se)}`,elsewhere:(0,de.map)(Jt,M=>`${M.
-name} ${Oe(Math.min(M.stock,Se))}`),choices:[...A,{key:Ut,label:"Choose another product"}]}),Ft("ship")},Qt=()=>{let b=c?.choices.find(A=>A.key===p);if(b){if(b.
-key!==Ut)return ge(b.label);d(null),l(Pe(n)),ie(!0)}};return{...o,catalog:n,form:a,result:E,rates:K,problem:f,notice:c,ship_key:p,is_edit:r,is_sent:_,is_closing:J,
-is_mobile_view:t,is_box:V,minimum:ce,unit_word:re,restore_notices:s.notices,length_edit_notice:r&&a.mode==="Length"&&o.quantity>1?tt:"",instructions:te(n,a.mode),
-thumbnail:a.mode==="Chop"&&z?ne(`${z.unique_id}-CHOP-THUMB`):void 0,size_modifier:b=>z?ne(`${z.unique_id}-${b}`):void 0,has_error:b=>f?.field===b,unit_label:b=>b===
-G&&v?`Box of ${v.units_per_box}`:b,change:Z,choose_mode:L,choose_unit:x,add_to_cart:Wt,continue_notice:Qt,choose_ship:g,close_notice:()=>d(null),step_by:b=>Z({quantity:Mt(
-a.quantity,b,X,ce)})}};var Ie=class extends Q.Component{constructor(){super(...arguments);ze(this,"state",{has_error:!1})}static getDerivedStateFromError(){return{has_error:!0}}render(){
-return this.state.has_error?i.createElement("p",{className:"omega-note is-stop",role:"alert"},fe):this.props.children}},Dt="(min-width: 750px)",$o=460,Co=()=>{let[
-e,t]=(0,Q.useState)({is_desktop:window.matchMedia(Dt).matches,height:0});return(0,Q.useEffect)(()=>{let o=window.visualViewport,n=()=>t({is_desktop:window.matchMedia(
-Dt).matches,height:Math.round(o?.height??window.innerHeight)});return n(),window.addEventListener("resize",n),o?.addEventListener("resize",n),()=>{window.removeEventListener(
-"resize",n),o?.removeEventListener("resize",n)}},[]),e},To=({initial_data:e})=>{let{is_desktop:t,height:o}=Co(),n=!(e.is_web&&t),r=n&&o>0&&o<$o,s=It(e,n);return(0,Q.useEffect)(
-()=>{r&&document.activeElement?.scrollIntoView({block:"center"})},[r,o]),i.createElement($e.Provider,{value:s},i.createElement("div",{className:`omega ${n?"is-m\
-obile":"is-web"} ${r?"is-short":""}`,style:o?{height:o}:void 0},n?i.createElement(At,null):i.createElement(Pt,null)))},Lo=({initial_data:e})=>i.createElement(Ie,
-null,i.createElement(To,{initial_data:e})),Ht=Lo;m();var j=k($(),1),oe=k(B(),1),qo=1e4,zt=e=>{let t=e;if(typeof e=="string")try{t=JSON.parse(e)}catch{return null}if(!(0,j.isPlainObject)(t))return null;let{products:o,
-modifiers:n}=t;return(0,j.isPlainObject)(o)&&!(0,j.isEmpty)(o)&&(0,j.isArray)(n)?t:null},ue=null,De=new Set,Ao=e=>{ue||e.source!==window.parent||(ue=zt(e.data),
-ue&&De.forEach(t=>t()))};typeof window<"u"&&(ue=zt(window.INITIAL_DATA),window.addEventListener("message",Ao));var Po=e=>(De.add(e),()=>{De.delete(e)}),Bt=()=>{
-let e=(0,oe.useSyncExternalStore)(Po,()=>ue),[t,o]=(0,oe.useState)(!1);return(0,oe.useEffect)(()=>{let n=setTimeout(()=>o(!0),qo);return()=>clearTimeout(n)},[]),
-{data:e,has_timed_out:t}};var Uo=()=>{let{data:e,has_timed_out:t}=Bt();return e?i.createElement(Ht,{initial_data:e}):i.createElement("p",{role:"status"},t?fe:"Loading...")};(0,Gt.createRoot)(
-document.getElementById("root")).render(i.createElement(Uo,null));})();
+"use strict";(()=>{var{createElement:h,Fragment}=window.React;var{createRoot}=window.ReactDOM;var{useEffect,useState,useSyncExternalStore,Component,createContext,useContext,useMemo,useRef}=window.React;var{isArray,isEmpty,isPlainObject,compact,filter,find,first,get,includes,last,map,some,take,toLower,isString,clamp,has,keyBy,startsWith}=window._;var PRICE_ID="OMEGA-PRICE",SHIP_ID="OMEGA-SHIP",CUT_MODES=["Chop","Join","Rail"],ALL_MODES=["Length",...CUT_MODES],MODE_KEY={Length:"LEN",Chop:"CHOP",Join:"JOIN",
+Rail:"RAIL",Unit:""},OTHER="Other",BOX="Box",FULL_LENGTHS="Full lengths",REQUIRED_PARTS={Length:["LEN-BY","LEN-FT","LEN-BOX","LEN-INSTR-OTHER"],Chop:["CHOP-W","\
+CHOP-H"],Join:["JOIN-W","JOIN-H"],Rail:["RAIL-L"],Unit:[]},INSTRUCTION_ENDINGS=["","-EX","-VN"],ATTRIBUTE_IDS={"Omega Order Kind":"","Omega Status Message":"","\
+Omega Rate Tiers":"","Omega Frame Width":"","Omega Min Feet":"","Omega Box Feet":"","Omega Chop Rate":"","Omega US List Chop Rate":"","Omega Units Per Box":"","\
+Omega Min Quantity":"","Omega Order Multiple":"","Omega Single Unit":"","Stock - Georgia (US)":"","Stock - New York (US)":"","Stock - Los Angeles (US)":"","Stoc\
+k - Illinois (US)":"","Stock - San Francisco (US)":""},base=new URLSearchParams(location.search).get("w"),BASE_WAREHOUSE=base?Number(base):null,STOCK_NOTICE_ENABLED=BASE_WAREHOUSE!==
+null,RESEND_DELAY_MS=3e3,LOAD_ERROR_MESSAGE="Could not load. Please close and try again.",CLOSE_MESSAGE="Close this window to pick another product",LENGTH_EDIT_MESSAGE="\
+Set the total feet here; quantity will be 1";var OmegaContext=createContext(null),useOmega=()=>{let value=useContext(OmegaContext);if(!value)throw new Error("useOmega needs OmegaContext");return value};var REP_MESSAGE="For this Order Qty, Please Contact your Omega Rep.",NO_PRICE_MESSAGE="Price not available. Please contact Omega.",FRACTIONS=["","1/16","1/8","3\
+/16","1/4","5/16","3/8","7/16","1/2","9/16","5/8","11/16","3/4","13/16","7/8","15/16"],WAREHOUSES=["Georgia","New York","Los Angeles","Illinois","San Francisco"],
+stop=reason=>({ok:!1,reason,is_waiting:!1}),waiting={ok:!1,reason:"",is_waiting:!0},is_whole=n=>Number.isInteger(n)&&n>0,is_real_rate=c=>c>0&&c<99999,half_feet_up=len_16=>Math.
+ceil(len_16/96),extend=(rate,half_feet,qty)=>Math.floor((rate*half_feet*qty+1)/2),parse_size_16=text=>{let m=/^(?:(\d+)(?:\s+|$))?(?:(\d+\/\d+))?$/.exec((text??
+"").trim());if(!m||!m[1]&&!m[2])return null;let top=m[2]?FRACTIONS.indexOf(m[2]):0;return top<0?null:Number(m[1]??0)*16+top},parse_tiers=text=>{let out=[];for(let chunk of text.
+split("|")){let m=/^\s*(\d+)\s*:\s*(\d+(?:\.\d{1,2})?)\s*$/.exec(chunk);if(!m)return[];out.push({from:Number(m[1]),rate_cents:Math.round(Number(m[2])*100)})}return out.
+sort((a,b)=>a.from-b.from)},part_from_attributes=read=>{let text=name=>String(read(name)??"").trim(),num=name=>Number(text(name))||0,cents=name=>Math.round(num(
+name)*100),kind=text("Omega Order Kind");return kind!=="moulding"&&kind!=="unit"?null:{kind,status_message:text("Omega Status Message"),tiers:parse_tiers(text("\
+Omega Rate Tiers")),width_16:parse_size_16(text("Omega Frame Width"))??0,min_feet:num("Omega Min Feet"),box_feet:num("Omega Box Feet"),chop_rate_cents:cents("Om\
+ega Chop Rate"),us_list_chop_rate_cents:cents("Omega US List Chop Rate"),units_per_box:num("Omega Units Per Box"),min_quantity:num("Omega Min Quantity")||1,order_multiple:num(
+"Omega Order Multiple")||1,unit_name:text("Omega Single Unit"),stock:[num("Stock - Georgia (US)"),num("Stock - New York (US)"),num("Stock - Los Angeles (US)"),num(
+"Stock - Illinois (US)"),num("Stock - San Francisco (US)")]}},tier_at=(part,amount)=>{let hit=null;for(let t of part.tiers)amount>=t.from&&(hit=t);return hit&&is_real_rate(
+hit.rate_cents)?hit:null},size_problem=v=>v<64?'4" min':v>1920?'120" max':"",quote_length=(part,order)=>{let by_box=!!order.boxes;if(!by_box&&!order.feet)return waiting;
+let n=Number(by_box?order.boxes:order.feet);if(!is_whole(n))return stop("Enter a whole number");if(by_box?n>200:n>5e3)return stop(REP_MESSAGE);if(!by_box&&n<part.
+min_feet)return stop(`${part.min_feet}' min`);if(by_box&&!is_whole(part.box_feet))return stop("Not sold by the box");let feet=by_box?n*part.box_feet:n,tier=tier_at(
+part,feet);if(!tier)return stop(NO_PRICE_MESSAGE);let total=tier.rate_cents*feet;return{ok:!0,billed_feet:feet,units:0,rate_cents:tier.rate_cents,tier_from:tier.
+from,join_fee_cents:0,cart_quantity:1,unit_price_cents:total,cart_total_cents:total,omega_total_cents:total,stock_needed:feet,is_oversize:!1}},quote_cut=(part,order)=>{
+let is_rail=order.mode==="Rail",a=parse_size_16(is_rail?order.rail_length:order.width),b=is_rail?a:parse_size_16(order.height);if(a==null||b==null)return waiting;
+let problem=size_problem(a)||size_problem(b);if(problem)return stop(problem);let qty=Number(order.quantity);if(!is_whole(qty))return stop("Enter a whole quantit\
+y");if(qty>200)return stop(REP_MESSAGE);let rate=part.chop_rate_cents;if(!is_real_rate(rate))return stop(NO_PRICE_MESSAGE);let half=is_rail?half_feet_up(a+2*part.
+width_16):Math.max(8,half_feet_up(2*(a+b)+8*part.width_16)),fee=order.mode==="Join"?(part.us_list_chop_rate_cents||rate)*half<5500*2?1e3:1500:0,unit=extend(rate,
+half,1)+fee,stock_half=Math.ceil(half*130/100);return{ok:!0,billed_feet:half/2,units:0,rate_cents:rate,tier_from:null,join_fee_cents:fee,cart_quantity:qty,unit_price_cents:unit,
+cart_total_cents:unit*qty,omega_total_cents:extend(rate,half,qty)+fee*qty,stock_needed:Math.max(9,stock_half*qty/2),is_oversize:!is_rail&&a+b>2080}},quote_unit=(part,order)=>{
+if(!order.quantity)return waiting;let qty=Number(order.quantity);if(!is_whole(qty))return stop("Enter a whole quantity");if(order.sold_by_box&&!is_whole(part.units_per_box))
+return stop("Not sold by the box");let per=order.sold_by_box?part.units_per_box:1,units=qty*per;if(order.sold_by_box?qty>200:qty>5e3)return stop(REP_MESSAGE);if(!order.
+sold_by_box&&qty<part.min_quantity)return stop(`Minimum ${part.min_quantity}`);if(!order.sold_by_box&&qty%part.order_multiple)return stop(`Sold in multiples of ${part.
+order_multiple}`);let tier=tier_at(part,units);if(!tier){let first2=part.tiers[0]?.from??0;return stop(!order.sold_by_box&&first2>units?`Priced from ${first2} (\
+one box)`:NO_PRICE_MESSAGE)}let unit=tier.rate_cents*per;return{ok:!0,billed_feet:0,units,rate_cents:tier.rate_cents,tier_from:tier.from,join_fee_cents:0,cart_quantity:qty,
+unit_price_cents:unit,cart_total_cents:unit*qty,omega_total_cents:unit*qty,stock_needed:units,is_oversize:!1}},quote=(part,order,modes)=>part.status_message?stop(
+part.status_message):modes.includes(order.mode)?order.mode==="Unit"?quote_unit(part,order):order.mode==="Length"?quote_length(part,order):quote_cut(part,order):
+stop("Not sold this way"),price_adjustment=(q,parent_price)=>!q.ok||typeof parent_price!="number"||!Number.isFinite(parent_price)?null:(q.unit_price_cents-Math.
+round(parent_price*100))/100,ship_choices=(part,order,q,base2,unit_label)=>{if(!q.ok)return null;let stock=part.stock.map(n=>Math.max(0,n)),home=stock[base2],needed=q.
+stock_needed;if(home>=needed)return null;let rest=needed-home,is_cut=order.mode==="Chop"||order.mode==="Join"||order.mode==="Rail",base_name=WAREHOUSES[base2],show=n=>`${Number(
+n.toFixed(1)).toLocaleString("en-US")} ${unit_label(n)}`,others=[1,2].filter(i=>i!==base2),out=[{key:"back_order",label:`Back-order all ${show(needed)} for ${base_name}`}];
+if(home>0&&!is_cut){out.push({key:"split_back_order",label:`Ship ${show(home)} from ${base_name} now and back-order ${show(rest)}`});for(let i of others)stock[i]>=
+rest&&out.push({key:`split_${i}`,label:`Ship ${show(home)} from ${base_name} and ${show(rest)} from ${WAREHOUSES[i]}`})}for(let i of others)stock[i]>=needed&&out.
+push({key:`all_${i}`,label:`Ship everything from ${WAREHOUSES[i]}`});return base2!==1&&stock[1]>=(is_cut?needed:rest)&&out.push({key:"transfer",label:`Transfer \
+from New York to ${base_name}, up to 2 to 3 weeks`}),out};var AvailabilityNotice=()=>{let{notice,form,ship_key,choose_ship}=useOmega();return!notice||BASE_WAREHOUSE===null?null:h("div",null,h("h2",null,"Availability no\
+tice"),h("p",null,WAREHOUSES[BASE_WAREHOUSE]," has ",h("b",null,notice.home),". This order needs ",h("b",null,notice.needed),includes(CUT_MODES,form.mode)?", in\
+cluding cutting waste":"",". For an arrival date, contact Omega."),notice.elsewhere.length>0&&h("p",{className:"omega-dim"},"Elsewhere: ",notice.elsewhere.join(
+", ")),h("fieldset",{className:"omega-field omega-radios"},h("legend",null,"How should we ship it?"),map(notice.choices,(choice,i)=>h("label",{key:choice.key},h(
+"input",{type:"radio",name:"omega-ship","data-field":i?void 0:"ship",checked:ship_key===choice.key,onChange:()=>choose_ship(choice.key)}),choice.label))),h("p",
+{className:"omega-hint"},"Shipping from another warehouse can cost extra, and stock from two warehouses can come from different runs."))},AvailabilityNotice_default=AvailabilityNotice;var InstructionPicker=()=>{let{instructions,form,change,has_error}=useOmega();return instructions?instructions.unique_id.endsWith("-INSTR-EX")?h("div",{className:"\
+omega-field"},h("div",{className:"omega-label"},"Cutting instructions"),h("p",{className:"omega-fixed"},"Cut exact, no allowance")):h("div",{className:"omega-fi\
+eld"},h("label",{htmlFor:"omega-instructions"},"Cutting instructions"),h("select",{id:"omega-instructions",className:"omega-input","data-field":"instructions",value:form.
+instructions,"aria-invalid":has_error("instructions"),onChange:e=>change({instructions:e.target.value,note:""})},!form.instructions&&h("option",{value:""},"Choo\
+se"),map(instructions.options,option=>h("option",{key:option.id,value:option.name},option.display_name||option.name)))):null},InstructionPicker_default=InstructionPicker;var NoteField=()=>{let{form,has_extras,change}=useOmega();return has_extras?h("div",{className:"omega-field"},h("label",{htmlFor:"omega-extra-note"},"Additional\
+ instructions"),h("textarea",{id:"omega-extra-note",className:"omega-input",rows:2,maxLength:200,value:form.extra_note,onChange:e=>change({extra_note:e.target.value})})):
+null},NoteField_default=NoteField;var money=cents=>`$${(cents/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`,plural=(word,n)=>word==="ft"||n===1?word:word==="ea\
+ch"?"units":word==="box"?"boxes":`${word}s`,list=value=>isArray(value)?value:[],record=value=>isPlainObject(value)?value:{},normalize=raw=>({products:{name:String(
+raw.products.name??""),sku_id:String(raw.products.sku_id??""),media:list(raw.products.media),custom_attributes:record(raw.products.custom_attributes),pricing:record(
+raw.products.pricing)},modifiers:filter(list(raw.modifiers),m=>!!m?.id&&!!m.unique_id),applied_modifiers:compact(list(raw.applied_modifiers)),cart_item_id:raw.cart_item_id?
+String(raw.cart_item_id):void 0,quantity:Math.max(1,Math.floor(Number(raw.quantity))||1),is_web:!!raw.is_web,outer_frames:list(record(raw.extras).outer_frames),
+has_extras:isPlainObject(raw.extras),saved_extras:record(record(raw.extras).saved)}),attribute_reader=attributes=>name=>{let entry2=attributes[ATTRIBUTE_IDS[name]]??
+attributes[name]??find(attributes,value=>get(value,"name")===name);return isPlainObject(entry2)?get(entry2,"value"):entry2},instruction_modifier=(catalog,mode)=>mode&&
+mode!=="Unit"&&catalog.root?first(compact(map(INSTRUCTION_ENDINGS,end=>catalog.by_id(`${catalog.root.unique_id}-${MODE_KEY[mode]}-INSTR${end}`)))):void 0,read_catalog=({
+products,modifiers})=>{let by_id=unique_id=>find(modifiers,{unique_id}),root=find(modifiers,m=>!m.parent_modifier_id&&!includes([PRICE_ID,SHIP_ID],m.unique_id)),
+part=part_from_attributes(attribute_reader(products.custom_attributes)),names=map(root?.options,"name"),is_moulding=part?.kind==="moulding",modes=is_moulding?filter(
+ALL_MODES,mode=>includes(names,mode)):["Unit"],disabled_modes=filter(modes,mode=>{if(!is_moulding)return!1;let missing=filter(map(REQUIRED_PARTS[mode],end=>`${root.
+unique_id}-${end}`),id=>!by_id(id));return instruction_modifier({root,by_id},mode)||missing.push(`${root.unique_id}-${MODE_KEY[mode]}-INSTR`),missing.length&&console.
+error(`Omega ${products.sku_id}: ${mode} is off, modifiers not sent: ${missing.join(", ")}`),missing.length>0}),block_message=part?.status_message??"";return block_message||
+((!(part&&(part.tiers.length>0||part.chop_rate_cents>0))||!by_id(PRICE_ID)||!Number.isFinite(products.pricing.price)||!modes.length)&&(block_message=NO_PRICE_MESSAGE),
+block_message&&console.error(`Omega ${products.sku_id}: blocked. Needs Omega attributes, a rate, ${PRICE_ID}, an order type and pricing.price.`)),{part,root,by_id,
+modes,disabled_modes,units:is_moulding?[]:names,block_message}},default_instruction=modifier=>(find(modifier?.options,"is_default")??first(modifier?.options))?.
+name??"",fresh_form=(catalog,mode,unit=catalog.units[0]??"")=>({mode,unit,feet:"",boxes:"",width:"",height:"",rail_length:"",note:"",has_thumbnail:!1,has_outer:!1,
+outer_sku:"",is_stacked:!1,extra_note:"",instructions:default_instruction(instruction_modifier(catalog,mode)),quantity:String(mode==="Unit"&&!(unit===BOX&&catalog.
+root)?catalog.part?.min_quantity??1:1)}),starting_form=catalog=>fresh_form(catalog,catalog.modes.length===1&&!catalog.disabled_modes.length?catalog.modes[0]:""),
+is_sold_by_box=(catalog,form)=>form.mode==="Unit"&&!!catalog.root&&form.unit===BOX,quote_form=(catalog,form)=>{let{part,modes,disabled_modes,block_message}=catalog;
+return!part||block_message?{ok:!1,reason:block_message||NO_PRICE_MESSAGE,is_waiting:!1}:form.mode?(form.mode==="Length"?!part.min_feet:includes(CUT_MODES,form.mode)&&
+!part.width_16)||includes(disabled_modes,form.mode)?{ok:!1,reason:NO_PRICE_MESSAGE,is_waiting:!1}:quote(part,order_of(catalog,form),modes):{ok:!1,reason:"",is_waiting:!0}},
+order_of=(catalog,form)=>({mode:form.mode,feet:form.feet,boxes:form.boxes,width:form.width,height:form.height,rail_length:form.rail_length,sold_by_box:is_sold_by_box(
+catalog,form),quantity:form.quantity}),size_text=size_16=>compact([Math.floor(size_16/16)||"",FRACTIONS[size_16%16]]).join(" "),quote_outer=(catalog,form,outer)=>{
+let width=parse_size_16(form.width),height=parse_size_16(form.height);if(!catalog.part||!outer||width===null||height===null)return null;let grow=2*catalog.part.
+width_16,size={width:size_text(width+grow),height:size_text(height+grow)},values={"Omega Order Kind":"moulding","Omega Frame Width":outer.frame_width,"Omega Cho\
+p Rate":outer.chop_rate,"Omega US List Chop Rate":outer.chop_rate},part=part_from_attributes(name=>values[name]);return part?.width_16?{...size,result:quote(part,
+{mode:"Join",...size,quantity:form.quantity},["Join"])}:null},find_problem=(form,result,outer)=>{let{mode}=form;return mode?mode==="Length"&&!form.feet&&!form.boxes?
+{field:"feet",message:"Enter feet or boxes"}:(mode==="Chop"||mode==="Join")&&!form.width?{field:"width",message:"Choose a width"}:(mode==="Chop"||mode==="Join")&&
+!form.height?{field:"height",message:"Choose a height"}:mode==="Rail"&&!form.rail_length?{field:"rail_length",message:"Choose a length"}:mode!=="Unit"&&!form.instructions?
+{field:"instructions",message:"Choose the cutting instructions"}:form.instructions===OTHER&&!form.note.trim()?{field:"note",message:"Type your instructions"}:result.
+ok?form.has_outer?!form.outer_sku||!outer?{field:"outer",message:"Choose the outer frame"}:outer.result.ok?null:{field:"outer",message:`Outer frame: ${outer.result.
+reason}`}:null:{field:mode==="Length"?form.boxes?"boxes":"feet":"quantity",message:result.reason||"Enter a quantity"}:{field:"mode",message:"Choose how you woul\
+d like to order"}},price_text=(form,result,part)=>{if(!result.ok)return"";let rate=money(result.rate_cents);return form.mode==="Unit"?`${result.units/result.cart_quantity}\
+ x ${rate}`:`${form.mode==="Length"&&form.boxes?`${Number(form.boxes)} x ${part.box_feet} ft = `:""}${result.billed_feet} ft x ${rate}${result.join_fee_cents?` \
++ ${money(result.join_fee_cents)} join fee`:""}`},entry=(modifier,value,option,sum_price)=>({modifier_id:modifier.id,name:modifier.name,quantity:1,price:sum_price??
+0,suffix:option?.suffix??"",custom_attributes:{},meta:{value:"",unique_id:modifier.unique_id,type:modifier.type??"",display_type:modifier.display_type??"",pricing_logic:sum_price===
+void 0?modifier.pricing_logic??{type:"NA",percentage:null}:{type:"SUM",percentage:null},parent_modifier_id:modifier.parent_modifier_id??null,parent_modifier_values:modifier.
+parent_modifier_values??[]},modifier_values:[{id:option?.id??"",value,quantity:1,price:sum_price??0,suffix:option?.suffix??""}]}),child_values=form=>{let{mode}=form;
+if(mode==="Length"){let amount=form.boxes?["LEN-BOX",String(Number(form.boxes))]:["LEN-FT",String(Number(form.feet))];return[["LEN-BY",form.boxes?BOX:"Feet"],amount]}
+return mode==="Rail"?[["RAIL-L",form.rail_length]]:mode==="Chop"||mode==="Join"?[[`${MODE_KEY[mode]}-W`,form.width],[`${MODE_KEY[mode]}-H`,form.height]]:[]},build_modifiers=(catalog,form,result,parent_price,ship_label="")=>{
+let{root,by_id,part}=catalog,adjustment=price_adjustment(result,parent_price),price_modifier=by_id(PRICE_ID);if(adjustment===null||!price_modifier||!part)return null;
+let out=[],is_complete=!0,add=(modifier,value)=>{let option=find(modifier?.options,{name:value});!modifier||modifier.options?.length&&!option?is_complete=!1:out.
+push(entry(modifier,value,option))};if(root){add(root,form.mode==="Unit"?form.unit:form.mode);for(let[end,value]of child_values(form))add(by_id(`${root.unique_id}\
+-${end}`),value);if(form.mode!=="Unit"&&add(instruction_modifier(catalog,form.mode),form.instructions),form.instructions===OTHER&&add(by_id(`${root.unique_id}-L\
+EN-INSTR-OTHER`),form.note.trim()),form.has_thumbnail){let thumbnail=by_id(`${root.unique_id}-CHOP-THUMB`);add(thumbnail,first(thumbnail?.options)?.name??"")}}if(ship_label){
+let ship_modifier=by_id(SHIP_ID);ship_modifier?out.push(entry(ship_modifier,ship_label,void 0,0)):is_complete=!1}return out.push(entry(price_modifier,price_text(
+form,result,part),void 0,adjustment)),is_complete?out:null},restore_form=(catalog,applied,quantity)=>{let{root,by_id}=catalog,notices=[],saved=modifier=>{let hit=modifier&&
+find(applied,a=>(a.modifier_id??a.id)===modifier.id);return hit&&first(hit.modifier_values??hit.values)},saved_text=modifier=>String(saved(modifier)?.value??""),
+saved_option=modifier=>{let value=saved(modifier);if(!modifier||!value)return"";let option=find(modifier.options,o=>!!value.id&&o.id===value.id)??find(modifier.
+options,{name:String(value.value)});return option||notices.push(`${modifier.name}: the saved choice "${value.value}" is no longer available. Please choose again\
+.`),option?.name??""},choice=saved_option(root);if(catalog.part?.kind!=="moulding")return{form:{...fresh_form(catalog,"Unit",choice||void 0),quantity:String(quantity)},
+notices};let mode=some(catalog.modes,m=>m===choice)?choice:"",form=fresh_form(catalog,mode);if(!mode)return{form,notices};let child=end=>by_id(`${root.unique_id}\
+-${end}`);return form.instructions=saved_option(instruction_modifier(catalog,mode)),mode==="Length"?(form.boxes=saved_option(child("LEN-BY"))===BOX?saved_text(child(
+"LEN-BOX")):"",form.feet=form.boxes?"":saved_text(child("LEN-FT")),form.note=saved_text(child("LEN-INSTR-OTHER")),{form,notices}):(form.quantity=String(quantity),
+mode==="Rail"?form.rail_length=saved_option(child("RAIL-L")):(form.width=saved_option(child(`${MODE_KEY[mode]}-W`)),form.height=saved_option(child(`${MODE_KEY[mode]}\
+-H`))),form.has_thumbnail=mode==="Chop"&&!!saved(child("CHOP-THUMB")),{form,notices})},step_quantity=(current2,direction,step,minimum)=>{let steps=(Number(current2)||
+0)/step,next=direction>0?Math.floor(steps)+1:Math.ceil(steps)-1;return String(Math.max(minimum,next*step))},rate_rows=({part,modes},result)=>{if(!part)return[];
+let n=value=>value.toLocaleString("en-US"),box_from=Math.ceil(part.box_feet*.9),rows=map(part.tiers,(tier,i)=>{let from=Math.max(tier.from,i?0:part.kind==="moul\
+ding"?part.min_feet:part.min_quantity),next=part.tiers[i+1];if(next&&next.from<=from)return null;let label=`From ${n(from)}`;if(part.kind==="moulding"){let boxes=i&&
+part.box_feet&&tier.from>=box_from-1?tier.from/.9/part.box_feet:0;label=boxes?`From ${n(from)} ft, ${boxes<1.2?"box":`${Math.round(tier.from/part.box_feet+.1)} \
+box`} rate`:`By the foot, from ${n(from)} ft`}else if(part.units_per_box>1&&tier.from>=part.units_per_box&&tier.from%part.units_per_box===0){let boxes=tier.from/
+part.units_per_box;label+=` (${boxes} ${plural("box",boxes)})`}return{label,rate_cents:tier.rate_cents,is_active:result.ok&&result.tier_from===tier.from}}),cuts=filter(
+modes,mode=>includes(CUT_MODES,mode));return cuts.length&&part.chop_rate_cents>0&&rows.push({label:cuts.length>1?`${map(cuts,(c,i)=>i?c.toLowerCase():c).join(",\
+ ")}`:String(last(cuts)),rate_cents:part.chop_rate_cents,is_active:result.ok&&result.tier_from===null}),compact(rows)};var SHOWN=8,OuterFrame=()=>{let{form,outer,outer_part,outer_frames,change,has_error}=useOmega(),[text,set_text]=useState(""),query=toLower(text.trim()),matches=query?
+take(filter(outer_frames,part=>includes(toLower(`${part.sku} ${part.name}`),query)),SHOWN):[],result=outer?.result.ok?outer.result:null;return h("div",{className:"\
+omega-field omega-outer"},h("label",{className:"omega-tick"},h("input",{type:"checkbox",checked:form.has_outer,onChange:e=>change({has_outer:e.target.checked,outer_sku:"",
+is_stacked:!1})}),"Add outer frame"),form.has_outer&&!outer_part&&h(Fragment,null,h("label",{htmlFor:"omega-outer"},"Outer frame part"),h("input",{id:"omega-out\
+er",className:"omega-input","data-field":"outer",autoComplete:"off",placeholder:"Part number or name",value:text,"aria-invalid":has_error("outer"),onChange:e=>set_text(
+e.target.value)}),h("div",{className:"omega-results",role:"group","aria-label":"Matching parts"},map(matches,part=>h("button",{key:part.sku,type:"button",onClick:()=>{
+set_text(""),change({outer_sku:part.sku})}},part.image&&h("img",{src:part.image,alt:""}),h("span",null,part.sku," - ",part.name)))),query&&!matches.length&&h("p",
+{className:"omega-hint"},'No joinable moulding matches "',text,'"')),outer_part&&h(Fragment,null,h("div",{className:"omega-picked"},outer_part.image&&h("img",{src:outer_part.
+image,alt:""}),h("div",null,h("div",null,outer_part.sku," - ",outer_part.name),h("div",{className:"omega-hint"},outer?`${outer.width}" × ${outer.height}", ${money(
+Math.round(outer_part.chop_rate*100))} per ft`:"Choose both sizes for the price")),h("b",null,result?money(result.cart_total_cents):""),h("button",{type:"button",
+"aria-label":"Remove outer frame",onClick:()=>change({outer_sku:"",is_stacked:!1})},"×")),h("label",{className:"omega-tick"},h("input",{type:"checkbox",checked:form.
+is_stacked,onChange:e=>change({is_stacked:e.target.checked})}),"Join both frames together (Extra $10.00 charge)"),form.is_stacked&&h("p",{className:"omega-hint"},
+"This $10.00 is not in the total shown, the same as in Omega's cart.")))},OuterFrame_default=OuterFrame;var RANGE_TEXT='4" to 120"',range_problem=text=>{let size=parse_size_16(text);return size===null?"":size<64?'4" min':size>1920?'120" max':""},SizePicker=({field,
+label,modifier_end})=>{let{form,change,size_modifier,has_error}=useOmega(),value=form[field],[text,set_text]=useState(value),[is_open,set_is_open]=useState(!1),
+[is_left,set_is_left]=useState(!1),[active,set_active]=useState(0),list_ref=useRef(null),modifier=size_modifier(modifier_end),options=useMemo(()=>keyBy(modifier?.
+options,"name"),[modifier]),typed=text.trim().replace(/\s+/g," "),whole=/^\d+/.exec(typed)?.[0]??"",matches=is_open&&whole?filter(map(FRACTIONS,f=>compact([whole,
+f]).join(" ")),size=>has(options,[size])&&startsWith(size,typed)):[],is_listed=matches.length>0,out_of_range=value?"":range_problem(typed),message=out_of_range&&
+(is_left||typed.length>1)?out_of_range:is_left&&typed&&!value?"Choose a size from the list":"",is_wrong=!!message||has_error(field)&&!value;useEffect(()=>{is_listed&&
+list_ref.current?.children[active]?.scrollIntoView({block:"nearest"})},[active,is_listed]);let pick=size=>{set_text(size),set_is_open(!1),change({[field]:size})},
+on_change=next=>{set_text(next.replace(/[^\d /]/g,"")),set_is_open(!0),set_is_left(!1),set_active(0),change({[field]:""})},on_blur=()=>{set_is_open(!1),set_is_left(
+!0),!value&&has(options,[typed])&&pick(typed)},on_key=event=>{event.key==="Enter"?(event.preventDefault(),is_listed&&pick(matches[active])):event.key==="Escape"&&
+is_listed?(event.preventDefault(),set_is_open(!1)):(event.key==="ArrowDown"||event.key==="ArrowUp")&&(event.preventDefault(),is_listed?set_active(clamp(active+(event.
+key==="ArrowDown"?1:-1),0,matches.length-1)):set_is_open(!0))},id=`omega-${field}`;return h("div",{className:"omega-field"},h("label",{htmlFor:id},label),h("div",
+{className:"omega-combo"},h("input",{id,className:"omega-input","data-field":field,role:"combobox","aria-autocomplete":"list","aria-expanded":is_listed,"aria-co\
+ntrols":`${id}-list`,"aria-activedescendant":is_listed?`${id}-${active}`:void 0,"aria-describedby":`${id}-hint`,"aria-invalid":is_wrong,autoComplete:"off",inputMode:"\
+text",placeholder:"Inches",value:text,onChange:e=>on_change(e.target.value),onBlur:on_blur,onKeyDown:on_key}),h("ul",{id:`${id}-list`,role:"listbox","aria-label":`${label}\
+ sizes`,ref:list_ref,hidden:!is_listed},map(matches,(size,i)=>h("li",{key:size,id:`${id}-${i}`,role:"option","aria-selected":i===active,onMouseDown:e=>e.preventDefault(),
+onClick:()=>pick(size)},size,'"')))),h("p",{className:`omega-hint ${is_wrong?"is-error":""}`,id:`${id}-hint`,"aria-live":"polite"},message||RANGE_TEXT))},SizePicker_default=SizePicker;var FrameFields=()=>{let{form,result,thumbnail,outer_frames,change}=useOmega(),key=MODE_KEY[form.mode];return h(Fragment,null,h("div",{className:"omega-pair"},h(
+SizePicker_default,{field:"width",label:"Width",modifier_end:`${key}-W`}),h(SizePicker_default,{field:"height",label:"Height",modifier_end:`${key}-H`})),h(InstructionPicker_default,
+null),thumbnail&&h("div",{className:"omega-field"},h("label",{className:"omega-tick"},h("input",{type:"checkbox",checked:form.has_thumbnail,"aria-describedby":"\
+omega-thumb-hint",onChange:e=>change({has_thumbnail:e.target.checked})}),"Thumbnail (extra charge)"),h("p",{className:"omega-hint",id:"omega-thumb-hint"},"Omega\
+ confirms the charge. It is not in the price shown.")),result.ok&&result.is_oversize&&h("p",{className:"omega-note",role:"status"},"This frame is over 130 unite\
+d inches. An oversize shipping fee applies."),form.mode==="Join"&&outer_frames.length>0&&h(OuterFrame_default,null),h(NoteField_default,null))},FrameFields_default=FrameFields;var digits=text=>text.replace(/[^\d.]/g,"").slice(0,6),LengthFields=()=>{let{catalog,form,change,has_error}=useOmega(),{min_feet=0,box_feet=0}=catalog.part??{};
+return h(Fragment,null,h("div",{className:"omega-pair"},h("div",{className:"omega-field"},h("label",{htmlFor:"omega-feet"},"Feet"),h("input",{id:"omega-feet",className:"\
+omega-input","data-field":"feet",inputMode:"numeric",autoComplete:"off","aria-describedby":"omega-feet-hint",value:form.feet,disabled:!!form.boxes,"aria-invalid":has_error(
+"feet"),onChange:e=>change({feet:digits(e.target.value)})}),h("p",{className:"omega-hint",id:"omega-feet-hint"},"Total feet, minimum ",min_feet)),h("div",{className:"\
+omega-field"},h("label",{htmlFor:"omega-boxes"},"Boxes"),h("input",{id:"omega-boxes",className:"omega-input","data-field":"boxes",inputMode:"numeric",autoComplete:"\
+off","aria-describedby":"omega-boxes-hint",value:form.boxes,disabled:!!form.feet||!box_feet,"aria-invalid":has_error("boxes"),onChange:e=>change({boxes:digits(e.
+target.value)})}),h("p",{className:"omega-hint",id:"omega-boxes-hint"},box_feet?`About ${box_feet} ft in a box`:"Not sold by the box"))),h(InstructionPicker_default,
+null),form.instructions===OTHER&&h("div",{className:"omega-field"},h("label",{htmlFor:"omega-note"},"Your instructions"),h("input",{id:"omega-note",className:"o\
+mega-input","data-field":"note",maxLength:100,value:form.note,"aria-invalid":has_error("note"),onChange:e=>change({note:e.target.value})})),form.instructions===
+FULL_LENGTHS&&h("p",{className:"omega-note"},"Uncut lengths do not ship by FedEx or UPS."))},LengthFields_default=LengthFields;var OrderTypePicker=()=>{let{catalog,form,choose_mode,has_error}=useOmega();return h("div",{className:"omega-field",role:"group","aria-labelledby":"omega-mode",
+"data-field":"mode",tabIndex:-1},h("div",{className:`omega-label ${has_error("mode")?"is-error":""}`,id:"omega-mode"},"How would you like to order?"),h("div",{className:"\
+omega-chips"},map(catalog.modes,mode=>h("button",{key:mode,type:"button","aria-pressed":form.mode===mode,disabled:includes(catalog.disabled_modes,mode),onClick:()=>choose_mode(
+mode)},mode))))},OrderTypePicker_default=OrderTypePicker;var RailFields=()=>h(Fragment,null,h(SizePicker_default,{field:"rail_length",label:"Rail length",modifier_end:"RAIL-L"}),h(InstructionPicker_default,null),h(NoteField_default,
+null)),RailFields_default=RailFields;var UnitFields=()=>{let{catalog,form,unit_word,unit_label,choose_unit}=useOmega();return catalog.root?h("div",{className:"omega-field",role:"group","aria-labell\
+edby":"omega-unit"},h("div",{className:"omega-label",id:"omega-unit"},"Order by"),h("div",{className:"omega-chips"},map(catalog.units,unit=>h("button",{key:unit,
+type:"button","aria-pressed":form.unit===unit,onClick:()=>choose_unit(unit)},unit_label(unit))))):h("p",{className:"omega-field"},"Sold by the ",unit_word,". Th\
+ere is no option to choose for this part.")},UnitFields_default=UnitFields;var OrderFields=()=>{let{catalog,form,notice,is_closing,restore_notices,length_edit_notice}=useOmega();return catalog.block_message?h("p",{className:"omega-note\
+ is-stop",role:"alert"},catalog.block_message):notice?h(AvailabilityNotice_default,null):h("div",null,is_closing&&h("p",{className:"omega-note",role:"status"},CLOSE_MESSAGE),
+map(restore_notices,text=>h("p",{key:text,className:"omega-note is-stop",role:"status"},text)),length_edit_notice&&h("p",{className:"omega-note",role:"status"},
+length_edit_notice),form.mode==="Unit"?h(UnitFields_default,null):h(OrderTypePicker_default,null),form.mode==="Length"&&h(LengthFields_default,null),(form.mode===
+"Chop"||form.mode==="Join")&&h(FrameFields_default,{key:form.mode}),form.mode==="Rail"&&h(RailFields_default,null))},OrderFields_default=OrderFields;var QuantityStepper=()=>{let{form,minimum,change,step_by,has_error}=useOmega(),label=form.mode==="Unit"?"Quantity":form.mode==="Rail"?"Pieces":"Frames";return h(
+"div",{className:"omega-quantity"},h("label",{htmlFor:"omega-quantity"},label),h("div",null,h("button",{type:"button","aria-label":"Fewer",disabled:Number(form.
+quantity)<=minimum,onClick:()=>step_by(-1)},"−"),h("input",{id:"omega-quantity","data-field":"quantity",inputMode:"numeric",autoComplete:"off",value:form.quantity,
+"aria-invalid":has_error("quantity"),onChange:e=>change({quantity:e.target.value.replace(/[^\d.]/g,"").slice(0,6)})}),h("button",{type:"button","aria-label":"Mo\
+re",onClick:()=>step_by(1)},"+")))},QuantityStepper_default=QuantityStepper;var useWorking=()=>{let{form,result,catalog,is_box}=useOmega(),{part}=catalog;if(!part)return"";if(!result.ok)return form.mode?result.is_waiting?form.mode==="Le\
+ngth"?"Enter feet or boxes":form.mode==="Unit"?"Enter a quantity":`${money(part.chop_rate_cents)} per ft. Choose ${form.mode==="Rail"?"a length":"both sizes"} f\
+or the total`:"":"Choose how you would like to order";let rate=money(result.rate_cents);if(form.mode==="Unit")return`${is_box?`${result.cart_quantity} × ${part.
+units_per_box} = `:""}${result.units} × ${rate}`;let feet=result.billed_feet.toLocaleString("en-US");if(form.mode==="Length")return`${form.boxes?`${Number(form.
+boxes)} × ${part.box_feet} ft = `:""}${feet} ft × ${rate}`;let fee=result.join_fee_cents?`. Total includes a ${money(result.join_fee_cents)} per frame join fe\
+e`:"";return`${feet} ft × ${rate}${result.cart_quantity>1?` × ${result.cart_quantity}`:""}${fee}`},PriceFooter=()=>{let{form,result,outer,problem,notice,ship_key,
+is_sent,is_edit,catalog,add_to_cart,continue_notice,close_notice}=useOmega(),working=useWorking();if(catalog.block_message)return h("footer",{className:"omega-f\
+ooter"},h("div",{className:"omega-total"},"No price"),h("button",{type:"button",className:"omega-button is-solid",disabled:!0},"Add to cart"));let outer_result=outer?.
+result.ok?outer.result:null,error=problem?.message||(!result.ok&&!result.is_waiting?result.reason:"");return h("footer",{className:"omega-footer"},h("div",{className:"\
+omega-sum","aria-live":"polite"},h("div",{className:"omega-total"},result.ok?money(result.cart_total_cents+(outer_result?.cart_total_cents??0)):result.is_waiting?
+"Total":"No price"),error?h("div",{className:"omega-working is-error",role:"alert"},error):h("div",{className:"omega-working"},working),!error&&result.ok&&outer_result&&
+h("div",{className:"omega-working"},"Outer frame: ",outer_result.billed_feet," ft × ",money(outer_result.rate_cents),outer_result.cart_quantity>1?` × ${outer_result.
+cart_quantity}`:""," + ",money(outer_result.join_fee_cents)," join fee")),!notice&&form.mode&&form.mode!=="Length"&&h(QuantityStepper_default,null),notice&&h("b\
+utton",{type:"button",className:"omega-button",onClick:close_notice},"Back"),notice?h("button",{type:"button",className:"omega-button is-solid",disabled:!ship_key||
+is_sent,onClick:continue_notice},"Continue"):h("button",{type:"button",className:"omega-button is-solid",disabled:is_sent,onClick:add_to_cart},is_edit?"Update c\
+art":"Add to cart"))},PriceFooter_default=PriceFooter;var RateTable=()=>{let{rates,unit_word}=useOmega();return rates.length?h("table",null,h("thead",null,h("tr",null,h("th",{colSpan:2},"Rate per ",unit_word))),h("\
+tbody",null,map(rates,row=>h("tr",{key:row.label,className:row.is_active?"is-active":"","aria-current":row.is_active||void 0},h("td",null,row.label),h("td",{className:"\
+omega-right"},money(row.rate_cents)))))):null},RateTable_default=RateTable;var ProductPanel=()=>{let{products,form,catalog,is_mobile_view,unit_label,outer,outer_part}=useOmega(),[is_broken,set_is_broken]=useState(!1),media=first(products.
+media),url=isString(media)?media:media?.url,inches=size=>size&&`${size}"`,rows=form.mode==="Unit"?[["Order by",catalog.root?unit_label(form.unit):""],["Quantity",
+form.quantity]]:[["Order as",form.mode],["Feet",form.feet],["Boxes",form.boxes],["Width",inches(form.width)],["Height",inches(form.height)],["Length",inches(form.
+rail_length)],["Instructions",form.instructions===OTHER?form.note||OTHER:form.instructions],["Thumbnail",form.has_thumbnail?"Yes":""],["Outer frame",outer_part?
+`${outer_part.sku}${outer?`, ${outer.width}" × ${outer.height}"`:""}`:""],["Joined together",outer_part&&form.is_stacked?"Yes":""],["Notes",form.extra_note],["\
+Quantity",form.mode&&form.mode!=="Length"?form.quantity:""]],shown=filter(rows,row=>!!row[1]);return h("div",{className:"omega-side"},h("div",{className:"omega-\
+photo"},url&&!is_broken?h("img",{src:url,alt:"",onError:()=>set_is_broken(!0)}):h("span",null,"No photo supplied")),h("div",null,h("p",{className:"omega-name"},
+products.name),h("p",{className:"omega-hint"},"Part ",products.sku_id),h(RateTable_default,null)),!is_mobile_view&&h("div",null,h("h3",null,"Customizations appl\
+ied"),h("table",null,h("tbody",null,map(shown,([label,value])=>h("tr",{key:label},h("td",{className:"omega-dim"},label),h("td",null,value))),!shown.length&&h("t\
+r",null,h("td",{className:"omega-dim"},"Nothing chosen yet"))))))},ProductPanel_default=ProductPanel;var MobileLayout=()=>h(Fragment,null,h("div",{className:"omega-body"},h(ProductPanel_default,null),h(OrderFields_default,null)),h(PriceFooter_default,null)),MobileLayout_default=MobileLayout;var WebLayout=()=>h(Fragment,null,h("div",{className:"omega-body"},h(ProductPanel_default,null),h(OrderFields_default,null)),h(PriceFooter_default,null)),WebLayout_default=WebLayout;var Communication=class{static post_message_to_parent(type,payload){let message=JSON.stringify({type,payload}),native=window.ReactNativeWebView;native?native.postMessage(
+message):window.parent.postMessage(message,"*")}};var ANOTHER_PRODUCT="another_product",focus_field=field=>requestAnimationFrame(()=>{let element=document.querySelector(`[data-field="${field}"]`);element?.focus(
+{preventScroll:!0}),element?.scrollIntoView({block:"center"})}),useOmegaModifiers=(initial_data,is_mobile_view)=>{let data=useMemo(()=>normalize(initial_data),[
+initial_data]),catalog=useMemo(()=>read_catalog(data),[data]),is_edit=!!data.cart_item_id,[restored]=useState(()=>{if(!is_edit)return{form:starting_form(catalog),
+notices:[]};let{form:saved,notices}=restore_form(catalog,data.applied_modifiers,data.quantity);return{form:{...saved,...data.saved_extras,has_outer:!!data.saved_extras.
+outer_sku},notices}}),[form,set_form]=useState(restored.form),[problem,set_problem]=useState(null),[notice,set_notice]=useState(null),[ship_key,set_ship_key]=useState(
+""),[is_sent,set_is_sent]=useState(!1),[is_closing,set_is_closing]=useState(!1),sent_ref=useRef(!1),timer_ref=useRef(void 0);useEffect(()=>()=>clearTimeout(timer_ref.
+current),[]);let result=useMemo(()=>quote_form(catalog,form),[catalog,form]),outer_part=form.has_outer?find(data.outer_frames,{sku:form.outer_sku}):void 0,outer=useMemo(
+()=>quote_outer(catalog,form,outer_part),[catalog,form,outer_part]),rates=useMemo(()=>rate_rows(catalog,result),[catalog,result]),{part,root,by_id}=catalog,is_box=is_sold_by_box(
+catalog,form),step=form.mode==="Unit"&&!is_box?part?.order_multiple??1:1,minimum=form.mode==="Unit"&&!is_box?Math.max(part?.min_quantity??1,step):1,unit_word=part?.
+kind==="unit"?(part.unit_name||"unit").toLowerCase():"ft",change=patch=>{set_problem(null),set_is_closing(!1),set_form(old=>({...old,...patch}))},choose_mode=mode=>mode!==
+form.mode&&change(fresh_form(catalog,mode)),choose_unit=unit=>unit!==form.unit&&change(fresh_form(catalog,"Unit",unit)),report=found=>{set_problem(found),focus_field(
+found.field)},send=(ship_label="")=>{if(sent_ref.current||!result.ok)return;let selected_modifiers=build_modifiers(catalog,form,result,data.products.pricing.price,
+ship_label);if(!selected_modifiers){console.error(`Omega ${data.products.sku_id}: not sent, a modifier or option is missing`),set_notice(null),set_problem({field:"\
+mode",message:NO_PRICE_MESSAGE});return}sent_ref.current=!0,set_is_sent(!0),timer_ref.current=setTimeout(()=>{sent_ref.current=!1,set_is_sent(!1)},RESEND_DELAY_MS),
+Communication.post_message_to_parent("ADD_TO_CART",{cart_item_id:data.cart_item_id,selected_modifiers,quantity:result.cart_quantity,configured_price:result.unit_price_cents/
+100,sku_id:data.products.sku_id,extras:data.has_extras&&form.mode!=="Unit"?{note:form.extra_note.trim(),join_fee:result.join_fee_cents/100,outer_frame:outer_part&&
+outer?.result.ok?{sku:outer_part.sku,width:outer.width,height:outer.height,is_stacked:form.is_stacked,unit_price:outer.result.unit_price_cents/100,join_fee:outer.
+result.join_fee_cents/100}:null}:void 0})},add_to_cart=()=>{let found=find_problem(form,result,outer);if(found)return report(found);if(!part||!result.ok)return;
+let choices=STOCK_NOTICE_ENABLED&&BASE_WAREHOUSE!==null?ship_choices(part,order_of(catalog,form),result,BASE_WAREHOUSE,n=>plural(unit_word,n)):null;if(!choices||
+BASE_WAREHOUSE===null)return send();let show=n=>`${Number(n.toFixed(1)).toLocaleString("en-US")} ${plural(unit_word,n)}`,needed=result.stock_needed,enough=CUT_MODES.
+includes(form.mode)?needed:part.kind==="moulding"?8:1,others=filter(map(WAREHOUSES,(name,i)=>({name,i,stock:part.stock[i]})),w=>w.i!==BASE_WAREHOUSE&&w.stock>=enough);
+set_ship_key(""),set_notice({home:show(Math.max(0,part.stock[BASE_WAREHOUSE])),needed:`${show(needed)}`,elsewhere:map(others,w=>`${w.name} ${show(Math.min(w.stock,
+needed))}`),choices:[...choices,{key:ANOTHER_PRODUCT,label:"Choose another product"}]}),focus_field("ship")},continue_notice=()=>{let choice=notice?.choices.find(
+c=>c.key===ship_key);if(choice){if(choice.key!==ANOTHER_PRODUCT)return send(choice.label);set_notice(null),set_form(starting_form(catalog)),set_is_closing(!0)}};
+return{...data,catalog,form,result,outer,outer_part,rates,problem,notice,ship_key,is_edit,is_sent,is_closing,is_mobile_view,is_box,minimum,unit_word,restore_notices:restored.
+notices,length_edit_notice:is_edit&&form.mode==="Length"&&data.quantity>1?LENGTH_EDIT_MESSAGE:"",instructions:instruction_modifier(catalog,form.mode),thumbnail:form.
+mode==="Chop"&&root?by_id(`${root.unique_id}-CHOP-THUMB`):void 0,size_modifier:end=>root?by_id(`${root.unique_id}-${end}`):void 0,has_error:field=>problem?.field===
+field,unit_label:unit=>unit===BOX&&part?`Box of ${part.units_per_box}`:unit,change,choose_mode,choose_unit,add_to_cart,continue_notice,choose_ship:set_ship_key,
+close_notice:()=>set_notice(null),step_by:direction=>change({quantity:step_quantity(form.quantity,direction,step,minimum)})}};var ErrorBoundary=class extends Component{state={has_error:!1};static getDerivedStateFromError(){return{has_error:!0}}render(){return this.state.has_error?h("p",
+{className:"omega-note is-stop",role:"alert"},LOAD_ERROR_MESSAGE):this.props.children}},DESKTOP="(min-width: 750px)",SHORT_HEIGHT=460,useViewport=()=>{let[view,
+set_view]=useState({is_desktop:window.matchMedia(DESKTOP).matches,height:0});return useEffect(()=>{let visual=window.visualViewport,update=()=>set_view({is_desktop:window.
+matchMedia(DESKTOP).matches,height:Math.round(visual?.height??window.innerHeight)});return update(),window.addEventListener("resize",update),visual?.addEventListener(
+"resize",update),()=>{window.removeEventListener("resize",update),visual?.removeEventListener("resize",update)}},[]),view},Screen=({initial_data})=>{let{is_desktop,
+height}=useViewport(),is_mobile_view=!(initial_data.is_web&&is_desktop),is_short=is_mobile_view&&height>0&&height<SHORT_HEIGHT,value=useOmegaModifiers(initial_data,
+is_mobile_view);return useEffect(()=>{is_short&&document.activeElement?.scrollIntoView({block:"center"})},[is_short,height]),h(OmegaContext.Provider,{value},h("\
+div",{className:`omega ${is_mobile_view?"is-mobile":"is-web"} ${is_short?"is-short":""}`,style:height?{height}:void 0},is_mobile_view?h(MobileLayout_default,null):
+h(WebLayout_default,null)))},OmegaModifiers=({initial_data})=>h(ErrorBoundary,null,h(Screen,{initial_data})),OmegaModifiers_default=OmegaModifiers;var LOAD_TIMEOUT_MS=1e4,parse_host_data=raw=>{let value=raw;if(typeof raw=="string")try{value=JSON.parse(raw)}catch{return null}if(!isPlainObject(value))return null;
+let{products,modifiers}=value;return isPlainObject(products)&&!isEmpty(products)&&isArray(modifiers)?value:null},current=null,subscribers=new Set,on_message=event=>{
+current||event.source!==window.parent||(current=parse_host_data(event.data),current&&subscribers.forEach(notify=>notify()))};typeof window<"u"&&(current=parse_host_data(
+window.INITIAL_DATA),window.addEventListener("message",on_message));var subscribe=notify=>(subscribers.add(notify),()=>{subscribers.delete(notify)}),useHostData=()=>{
+let data=useSyncExternalStore(subscribe,()=>current),[has_timed_out,set_has_timed_out]=useState(!1);return useEffect(()=>{let timer=setTimeout(()=>set_has_timed_out(
+!0),LOAD_TIMEOUT_MS);return()=>clearTimeout(timer)},[]),{data,has_timed_out}};var Hosted=()=>{let{data,has_timed_out}=useHostData();return data?h(OmegaModifiers_default,{initial_data:data}):h("p",{role:"status"},has_timed_out?LOAD_ERROR_MESSAGE:
+"Loading...")};createRoot(document.getElementById("root")).render(h(Hosted,null));})();
