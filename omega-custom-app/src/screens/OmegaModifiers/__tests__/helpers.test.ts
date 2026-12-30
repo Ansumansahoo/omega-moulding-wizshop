@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parse_host_data } from '../../../utils/host_data';
-import { build_modifiers, fresh_form, normalize, quote_form, read_catalog, restore_form, step_quantity } from '../helpers';
+import { build_modifiers, fresh_form, normalize, quote_form, quote_outer, read_catalog, restore_form, step_quantity } from '../helpers';
 
 const modifier = (unique_id: string, options: string[] = []) => ({
   id: `uuid-${unique_id}`, unique_id, name: unique_id, parent_modifier_id: unique_id.startsWith('MLD-LCR-') ? 'uuid-MLD-LCR' : null,
@@ -64,4 +64,19 @@ describe('blocks', () => {
 
 it('steps to the next multiple and never under the minimum', () => {
   expect([step_quantity('6', 1, 5, 5), step_quantity('6', -1, 5, 5), step_quantity('5', -1, 5, 5), step_quantity('', 1, 1, 1)]).toEqual(['10', '5', '5', '1']);
+});
+
+describe('outer frame, against omegamoulding.com', () => {
+  const inner = (frame_width: string, width: string, height: string) => {
+    const catalog = read_catalog(normalize(host({ 'Omega Frame Width': { value: frame_width } })));
+    return [catalog, { ...fresh_form(catalog, 'Join'), width, height, quantity: '1' }] as const;
+  };
+  it('84137 round 84187 at 4 1/16 x 6 1/16 is $101.36', () => {
+    const outer = quote_outer(...inner('1 1/16', '4 1/16', '6 1/16'), { sku: '84137', name: '', image: '', frame_width: '2 1/2', chop_rate: 19.19 });
+    expect(outer).toMatchObject({ width: '6 3/16', height: '8 3/16', result: { cart_total_cents: 10136, join_fee_cents: 1500 } });
+  });
+  it('84389 round 84389 at 4 1/16 x 4 1/16 is 6 1/16 x 6 1/16 and $39.36', () => {
+    const outer = quote_outer(...inner('1', '4 1/16', '4 1/16'), { sku: '84389', name: '', image: '', frame_width: '1', chop_rate: 7.34 });
+    expect(outer).toMatchObject({ width: '6 1/16', height: '6 1/16', result: { cart_total_cents: 3936 } });
+  });
 });

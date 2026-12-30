@@ -2,11 +2,13 @@ import { MODE_KEY } from '../constants';
 import { useOmega } from '../context';
 import type { Mode } from '../omegaRules';
 import InstructionPicker from './InstructionPicker';
+import NoteField from './NoteField';
+import OuterFrame from './OuterFrame';
 import SizePicker from './SizePicker';
 
 /** Chop and Join. Only Chop has the thumbnail, and only on some parts. */
 const FrameFields = () => {
-  const { form, result, thumbnail, change } = useOmega();
+  const { form, result, thumbnail, outer_frames, change } = useOmega();
   const key = MODE_KEY[form.mode as Mode];
   return (
     <>
@@ -25,6 +27,8 @@ const FrameFields = () => {
         </div>
       )}
       {result.ok && result.is_oversize && <p className="omega-note" role="status">This frame is over 130 united inches. An oversize shipping fee applies.</p>}
+      {form.mode === 'Join' && outer_frames.length > 0 && <OuterFrame />}
+      <NoteField />
     </>
   );
 };

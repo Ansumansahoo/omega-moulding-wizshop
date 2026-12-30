@@ -5,7 +5,7 @@ import { useOmega } from '../context';
 import RateTable from './RateTable';
 
 const ProductPanel = () => {
-  const { products, form, catalog, is_mobile_view, unit_label } = useOmega();
+  const { products, form, catalog, is_mobile_view, unit_label, outer, outer_part } = useOmega();
   const [is_broken, set_is_broken] = useState(false);
   const media = first(products.media);
   const url = isString(media) ? media : media?.url;
@@ -18,6 +18,9 @@ const ProductPanel = () => {
           ['Width', inches(form.width)], ['Height', inches(form.height)], ['Length', inches(form.rail_length)],
           ['Instructions', form.instructions === OTHER ? form.note || OTHER : form.instructions],
           ['Thumbnail', form.has_thumbnail ? 'Yes' : ''],
+          ['Outer frame', outer_part ? `${outer_part.sku}${outer ? `, ${outer.width}" × ${outer.height}"` : ''}` : ''],
+          ['Joined together', outer_part && form.is_stacked ? 'Yes' : ''],
+          ['Notes', form.extra_note],
           ['Quantity', form.mode && form.mode !== 'Length' ? form.quantity : ''],
         ];
   const shown = filter(rows, (row) => !!row[1]);

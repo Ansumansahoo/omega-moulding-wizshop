@@ -19,3 +19,7 @@ Tested = checked here with the 27 sample products. Nothing has been tested on a 
   [done] Restored by option id, then value. A lost option clears that field only.
 12. Availability notice
   [done, off] Off in every build. Needs the customer's base warehouse and live stock before it can be turned on.
+Added 30 December 2026: outer frame and additional instructions
+  [done, prototype only] Shown when the host sends "extras". WizShop does not, so both stay hidden there.
+  An outer frame is a second cart line, and a WizShop message can add only one line today.
+  Only Join has it. The size rule was checked with 1/16 allowance only.

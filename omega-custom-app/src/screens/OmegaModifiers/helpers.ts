@@ -1,9 +1,9 @@
 import { compact, filter, find, first, get, includes, isArray, isPlainObject, last, map, some } from 'lodash';
 import type { HostData } from '../../utils/host_data';
 import { ALL_MODES, ATTRIBUTE_IDS, BOX, CUT_MODES, INSTRUCTION_ENDINGS, MODE_KEY, OTHER, PRICE_ID, REQUIRED_PARTS, SHIP_ID } from './constants';
-import { NO_PRICE_MESSAGE, part_from_attributes, price_adjustment, quote } from './omegaRules';
+import { FRACTIONS, NO_PRICE_MESSAGE, parse_size_16, part_from_attributes, price_adjustment, quote } from './omegaRules';
 import type { Mode, OmegaPart, Order, Quote } from './omegaRules';
-import type { AppliedModifier, Form, Modifier, ModifierOption, OmegaData, Problem, SelectedModifier } from './types';
+import type { AppliedModifier, Form, Modifier, ModifierOption, OmegaData, OuterPart, Problem, SelectedModifier } from './types';
 
 export const money = (cents: number) => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const plural = (word: string, n: number) => {
@@ -28,6 +28,9 @@ export const normalize = (raw: HostData): OmegaData => ({
   cart_item_id: raw.cart_item_id ? String(raw.cart_item_id) : undefined,
   quantity: Math.max(1, Math.floor(Number(raw.quantity)) || 1),
   is_web: !!raw.is_web,
+  outer_frames: list(record(raw.extras).outer_frames),
+  has_extras: isPlainObject(raw.extras),
+  saved_extras: record(record(raw.extras).saved),
 });
 
 /** Reads an attribute by its known UUID, else by a name the host itself sent. */
@@ -79,6 +82,7 @@ export const default_instruction = (modifier?: Modifier) => (find(modifier?.opti
 
 export const fresh_form = (catalog: Catalog, mode: Mode | '', unit = catalog.units[0] ?? ''): Form => ({
   mode, unit, feet: '', boxes: '', width: '', height: '', rail_length: '', note: '', has_thumbnail: false,
+  has_outer: false, outer_sku: '', is_stacked: false, extra_note: '',
   instructions: default_instruction(instruction_modifier(catalog, mode)),
   quantity: String(mode === 'Unit' && !(unit === BOX && catalog.root) ? (catalog.part?.min_quantity ?? 1) : 1),
 });
@@ -103,7 +107,30 @@ export const order_of = (catalog: Catalog, form: Form): Order => ({
   sold_by_box: is_sold_by_box(catalog, form), quantity: form.quantity,
 });
 
-export const find_problem = (form: Form, result: Quote): Problem | null => {
+const size_text = (size_16: number) => compact([Math.floor(size_16 / 16) || '', FRACTIONS[size_16 % 16]]).join(' ');
+
+/**
+ * Omega's outer frame goes round the inner one: each side grows by twice the inner moulding width.
+ * It is then priced as a joined frame of its own, with its own join fee. Checked on omegamoulding.com for
+ * 84187 with 84137 and 84389 with 84389, both with 1/16 allowance.
+ */
+export const quote_outer = (catalog: Catalog, form: Form, outer?: OuterPart) => {
+  const width = parse_size_16(form.width);
+  const height = parse_size_16(form.height);
+  if (!catalog.part || !outer || width === null || height === null) return null;
+  const grow = 2 * catalog.part.width_16;
+  const size = { width: size_text(width + grow), height: size_text(height + grow) };
+  const values: Record<string, unknown> = {
+    'Omega Order Kind': 'moulding', 'Omega Frame Width': outer.frame_width,
+    'Omega Chop Rate': outer.chop_rate, 'Omega US List Chop Rate': outer.chop_rate,
+  };
+  const part = part_from_attributes((name) => values[name]);
+  if (!part?.width_16) return null;
+  return { ...size, result: quote(part, { mode: 'Join', ...size, quantity: form.quantity }, ['Join']) };
+};
+export type OuterQuote = ReturnType<typeof quote_outer>;
+
+export const find_problem = (form: Form, result: Quote, outer: OuterQuote): Problem | null => {
   const { mode } = form;
   if (!mode) return { field: 'mode', message: 'Choose how you would like to order' };
   if (mode === 'Length' && !form.feet && !form.boxes) return { field: 'feet', message: 'Enter feet or boxes' };
@@ -112,7 +139,11 @@ export const find_problem = (form: Form, result: Quote): Problem | null => {
   if (mode === 'Rail' && !form.rail_length) return { field: 'rail_length', message: 'Choose a length' };
   if (mode !== 'Unit' && !form.instructions) return { field: 'instructions', message: 'Choose the cutting instructions' };
   if (form.instructions === OTHER && !form.note.trim()) return { field: 'note', message: 'Type your instructions' };
-  if (result.ok) return null;
+  if (result.ok) {
+    if (!form.has_outer) return null;
+    if (!form.outer_sku || !outer) return { field: 'outer', message: 'Choose the outer frame' };
+    return outer.result.ok ? null : { field: 'outer', message: `Outer frame: ${outer.result.reason}` };
+  }
   const field = mode === 'Length' ? (form.boxes ? 'boxes' : 'feet') : 'quantity';
   return { field, message: result.reason || 'Enter a quantity' };
 };

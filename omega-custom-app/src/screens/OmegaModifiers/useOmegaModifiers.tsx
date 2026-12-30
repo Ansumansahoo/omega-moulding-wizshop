@@ -1,10 +1,10 @@
-import { filter, map } from 'lodash';
+import { filter, find, map } from 'lodash';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Communication } from '../../utils/communication';
 import type { HostData } from '../../utils/host_data';
 import { BASE_WAREHOUSE, BOX, CUT_MODES, LENGTH_EDIT_MESSAGE, RESEND_DELAY_MS, STOCK_NOTICE_ENABLED } from './constants';
 import {
-  build_modifiers, find_problem, fresh_form, instruction_modifier, is_sold_by_box, normalize, order_of, plural, quote_form, rate_rows,
+  build_modifiers, find_problem, fresh_form, instruction_modifier, is_sold_by_box, normalize, order_of, plural, quote_form, quote_outer, rate_rows,
   read_catalog, restore_form, starting_form, step_quantity,
 } from './helpers';
 import { NO_PRICE_MESSAGE, WAREHOUSES, ship_choices } from './omegaRules';
@@ -25,9 +25,11 @@ export const useOmegaModifiers = (initial_data: HostData, is_mobile_view: boolea
   const data = useMemo(() => normalize(initial_data), [initial_data]);
   const catalog = useMemo(() => read_catalog(data), [data]);
   const is_edit = !!data.cart_item_id;
-  const [restored] = useState(() =>
-    is_edit ? restore_form(catalog, data.applied_modifiers, data.quantity) : { form: starting_form(catalog), notices: [] },
-  );
+  const [restored] = useState(() => {
+    if (!is_edit) return { form: starting_form(catalog), notices: [] };
+    const { form: saved, notices } = restore_form(catalog, data.applied_modifiers, data.quantity);
+    return { form: { ...saved, ...data.saved_extras, has_outer: !!data.saved_extras.outer_sku }, notices };
+  });
   const [form, set_form] = useState<Form>(restored.form);
   const [problem, set_problem] = useState<Problem | null>(null);
   const [notice, set_notice] = useState<Notice | null>(null);
@@ -39,6 +41,8 @@ export const useOmegaModifiers = (initial_data: HostData, is_mobile_view: boolea
   useEffect(() => () => clearTimeout(timer_ref.current), []);
 
   const result = useMemo(() => quote_form(catalog, form), [catalog, form]);
+  const outer_part = form.has_outer ? find(data.outer_frames, { sku: form.outer_sku }) : undefined;
+  const outer = useMemo(() => quote_outer(catalog, form, outer_part), [catalog, form, outer_part]);
   const rates = useMemo(() => rate_rows(catalog, result), [catalog, result]);
   const { part, root, by_id } = catalog;
   const is_box = is_sold_by_box(catalog, form);
@@ -80,11 +84,19 @@ export const useOmegaModifiers = (initial_data: HostData, is_mobile_view: boolea
       quantity: result.cart_quantity,
       configured_price: result.unit_price_cents / 100,
       sku_id: data.products.sku_id,
+      extras: data.has_extras && form.mode !== 'Unit' ? {
+        note: form.extra_note.trim(),
+        join_fee: result.join_fee_cents / 100,
+        outer_frame: outer_part && outer?.result.ok ? {
+          sku: outer_part.sku, width: outer.width, height: outer.height, is_stacked: form.is_stacked,
+          unit_price: outer.result.unit_price_cents / 100, join_fee: outer.result.join_fee_cents / 100,
+        } : null,
+      } : undefined,
     });
   };
 
   const add_to_cart = () => {
-    const found = find_problem(form, result);
+    const found = find_problem(form, result, outer);
     if (found) return report(found);
     if (!part || !result.ok) return;
     const choices = STOCK_NOTICE_ENABLED && BASE_WAREHOUSE !== null
@@ -116,7 +128,7 @@ export const useOmegaModifiers = (initial_data: HostData, is_mobile_view: boolea
   };
 
   return {
-    ...data, catalog, form, result, rates, problem, notice, ship_key, is_edit, is_sent, is_closing, is_mobile_view, is_box, minimum, unit_word,
+    ...data, catalog, form, result, outer, outer_part, rates, problem, notice, ship_key, is_edit, is_sent, is_closing, is_mobile_view, is_box, minimum, unit_word,
     restore_notices: restored.notices,
     length_edit_notice: is_edit && form.mode === 'Length' && data.quantity > 1 ? LENGTH_EDIT_MESSAGE : '',
     instructions: instruction_modifier(catalog, form.mode),

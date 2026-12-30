@@ -51,7 +51,15 @@ export type OmegaData = {
   cart_item_id?: string;
   quantity: number;
   is_web: boolean;
+  outer_frames: OuterPart[]; // empty unless the host can add two cart lines: then the option is hidden
+  has_extras: boolean;
+  saved_extras: Partial<Extras>;
 };
+
+/** A moulding that can be the outer frame. Sent by the host, which knows the other products. */
+export type OuterPart = { sku: string; name: string; image: string; frame_width: string; chop_rate: number };
+
+export type Extras = { outer_sku: string; is_stacked: boolean; extra_note: string };
 
 /** What the buyer has filled in. Numbers stay as typed text. `unit` is the chosen option of a unit root. */
 export type Form = {
@@ -66,7 +74,8 @@ export type Form = {
   has_thumbnail: boolean;
   unit: string;
   quantity: string;
-};
+  has_outer: boolean;
+} & Extras;
 
-export type Field = 'mode' | 'feet' | 'boxes' | 'width' | 'height' | 'rail_length' | 'instructions' | 'note' | 'quantity';
+export type Field = 'mode' | 'feet' | 'boxes' | 'width' | 'height' | 'rail_length' | 'instructions' | 'note' | 'quantity' | 'outer';
 export type Problem = { field: Field; message: string };

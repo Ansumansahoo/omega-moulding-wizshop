@@ -22,17 +22,23 @@ const useWorking = () => {
 };
 
 const PriceFooter = () => {
-  const { form, result, problem, notice, ship_key, is_sent, is_edit, catalog, add_to_cart, continue_notice, close_notice } = useOmega();
+  const { form, result, outer, problem, notice, ship_key, is_sent, is_edit, catalog, add_to_cart, continue_notice, close_notice } = useOmega();
   const working = useWorking();
   if (catalog.block_message) {
     return <footer className="omega-footer"><div className="omega-total">No price</div><button type="button" className="omega-button is-solid" disabled>Add to cart</button></footer>;
   }
+  const outer_result = outer?.result.ok ? outer.result : null;
   const error = problem?.message || (!result.ok && !result.is_waiting ? result.reason : '');
   return (
     <footer className="omega-footer">
       <div className="omega-sum" aria-live="polite">
-        <div className="omega-total">{result.ok ? money(result.cart_total_cents) : result.is_waiting ? 'Total' : 'No price'}</div>
+        <div className="omega-total">{result.ok ? money(result.cart_total_cents + (outer_result?.cart_total_cents ?? 0)) : result.is_waiting ? 'Total' : 'No price'}</div>
         {error ? <div className="omega-working is-error" role="alert">{error}</div> : <div className="omega-working">{working}</div>}
+        {!error && result.ok && outer_result && (
+          <div className="omega-working">
+            Outer frame: {outer_result.billed_feet} ft × {money(outer_result.rate_cents)}{outer_result.cart_quantity > 1 ? ` × ${outer_result.cart_quantity}` : ''} + {money(outer_result.join_fee_cents)} join fee
+          </div>
+        )}
       </div>
       {!notice && form.mode && form.mode !== 'Length' && <QuantityStepper />}
       {notice && <button type="button" className="omega-button" onClick={close_notice}>Back</button>}
